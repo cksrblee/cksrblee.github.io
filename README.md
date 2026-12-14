@@ -1,38 +1,60 @@
-# cksrblee.github.io
+# Changyu Lee · [Personal site](https://cksrblee.github.io/)
 
-Personal portfolio and blog for Changyu (Chan) Lee, migrated from Notion + oopy to GitHub Pages.
+## Upload project media
 
-## Updating Highlights Previews
+1. Open the [SituGraph media folder](https://github.com/cksrblee/cksrblee.github.io/tree/main/projects/situgraph/media) or the [AeroLoop media folder](https://github.com/cksrblee/cksrblee.github.io/tree/main/projects/aeroloop/media).
+2. Choose **Add file → Upload files**. Drop in public images or short video demos. Keep the files directly in this folder.
+3. Commit to `main`. When [Deploy GitHub Pages](https://github.com/cksrblee/cksrblee.github.io/actions/workflows/deploy-pages.yml) finishes, refresh [Selected projects](https://cksrblee.github.io/#projects).
 
-Put project preview images (`.png`, `.jpg`, `.webp`, `.gif`) or short demo videos (`.mp4`) under `assets/images/` (or `assets/highlights/`) and replace the `.highlight-placeholder` block inside `index.html`:
+No HTML or JSON changes are needed to add files. All files in this repository are public.
 
-```html
-<img src="assets/images/your-project.png" alt="Project preview" loading="lazy" decoding="async" data-zoomable />
-<!-- or -->
-<video src="assets/images/your-demo.mp4" autoplay muted loop playsinline data-zoomable></video>
+- Upload JPG, JPEG, PNG, WebP, GIF or AVIF for an image. An image opens at full size when clicked.
+- MP4 and WebM files get an inline player. The first image is the first video's poster. Include captions or a transcript for narrated demos.
+- Files are sorted by name. Use `cover.jpg` or `demo.mp4` to pick the featured files. Other supported extensions work with the same names. Additional files appear under **More images and videos**.
+- Replace a file by uploading a new version under the same name. To change the profile photo, replace `assets/images/profile.jpg` with a JPEG. The portrait crops around the center.
+
+## Add a project
+
+Create `projects/my-project/media/` with an image or video, or upload a project page at `projects/my-project/index.html`. Either is enough to add a new item with its title derived from the folder name. Store layout images and icons outside the media folder.
+
+For a custom title, caption, repository, or external URL, add a matching entry to [projects.json](projects.json). The slug must match the folder name. Listed projects appear first in file order. The site detects local project pages and media automatically. An explicit page or video URL takes precedence.
+
+```json
+{
+  "slug": "my-project",
+  "title": "My Project",
+  "summary": "One sentence about what I built.",
+  "alt": "A short description of the cover image.",
+  "page": "",
+  "video": "",
+  "code": ""
+}
 ```
 
-## Adding a New Blog Post
+Use the video field for a YouTube or Vimeo URL. Use the page field for an external project page. Use [SituGraph](projects/situgraph/index.html) as a local layout example.
 
-1. Create a Markdown file inside `posts/` (e.g. `posts/2026-11-15-my-note.md`) with YAML frontmatter:
+The existing Pages workflow runs `scripts/generate_posts_index.py` on each push to main. The generated lists in index.html reflect the most recent build. Other homepage sections live directly in index.html. Colors and layout live in [style.css](assets/css/style.css).
+
+## Add a post
+
+Create posts/YYYY-MM-DD-my-note.md. Keep existing filenames stable to preserve shared post links.
 
 ```markdown
 ---
-title: My Post Title
-date: 2026-11-15
-tags: [ai, spatial-intelligence]
-summary: A short one-line summary shown in the blog list.
+title: My note
+date: 2026-12-14
+tags: [ai, xr]
+summary: A short summary.
 ---
 
-Write your post content here in Markdown...
+Post text goes here.
 ```
 
-2. Commit and push to `main` (or create/upload the file directly on GitHub Web UI).
-3. GitHub Actions (`.github/workflows/deploy-pages.yml`) automatically runs `scripts/generate_posts_index.py` to update `posts/posts.json` and deploys to https://cksrblee.github.io/.
+## Local preview
 
-For local preview:
-
-```bash
-python scripts/generate_posts_index.py
-python -m http.server 8000
+```sh
+python3 -B scripts/generate_posts_index.py
+python3 -m http.server 8000
 ```
+
+Open [localhost](http://localhost:8000/) and rerun the first command after changing projects or posts.

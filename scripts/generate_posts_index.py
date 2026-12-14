@@ -4,6 +4,7 @@
 import json
 import os
 import re
+from homepage import generate_homepage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS_DIR = os.path.join(ROOT, "posts")
@@ -66,8 +67,10 @@ def main():
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         json.dump(posts, f, ensure_ascii=False, indent=2)
         f.write("\n")
+    generate_homepage(posts)
     print(f"Generated {OUT_FILE} with {len(posts)} post(s).")
 
 
 if __name__ == "__main__":
     main()
+

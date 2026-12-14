@@ -1,278 +1,32 @@
-(function () {
-  function initChatbot() {
-    var btn = document.getElementById("cyChatBtn");
-    var overlay = document.getElementById("cyChatOverlay");
-    var closeBtn = document.getElementById("cyChatClose");
-    var iframe = overlay ? overlay.querySelector("iframe") : null;
+(() => {
+  'use strict';
 
-    if (!btn || btn.disabled || !overlay || !closeBtn) return;
-
-    function openModal() {
-      if (iframe && !iframe.getAttribute("src") && iframe.dataset.src) {
-        iframe.setAttribute("src", iframe.dataset.src);
-      }
-      overlay.classList.add("cy-open");
-      overlay.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal() {
-      overlay.classList.remove("cy-open");
-      overlay.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-    }
-
-    btn.addEventListener("click", openModal);
-    closeBtn.addEventListener("click", closeModal);
-    overlay.addEventListener("click", function (e) {
-      if (e.target === overlay) closeModal();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && overlay.classList.contains("cy-open")) {
-        closeModal();
-      }
-    });
-  }
-
-  function initCarousel() {
-    var carousel = document.getElementById("honorsCarousel");
-    if (!carousel) return;
-
-    var track = carousel.querySelector(".cy-carousel-track");
-    var slides = carousel.querySelectorAll(".cy-carousel-slide");
-    var prevBtn = carousel.querySelector(".cy-carousel-prev");
-    var nextBtn = carousel.querySelector(".cy-carousel-next");
-    var dots = carousel.querySelectorAll(".cy-carousel-dot");
-    var counter = carousel.querySelector(".cy-carousel-counter");
-
-    var total = slides.length;
-    var index = 0;
-
-    function goTo(nextIndex) {
-      index = (nextIndex + total) % total;
-      track.style.transform = "translateX(-" + index * 100 + "%)";
-      if (counter) {
-        counter.textContent = index + 1 + " / " + total;
-      }
-      dots.forEach(function (dot, i) {
-        dot.classList.toggle("is-active", i === index);
-        dot.setAttribute("aria-pressed", i === index ? "true" : "false");
+  function initNavigation() {
+    const links = Array.from(document.querySelectorAll('.nav a'));
+    if (!links.length) return;
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    const setCurrent = () => {
+      let current = 0;
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top < 150) current = index;
       });
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function () {
-        goTo(index - 1);
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        goTo(index + 1);
-      });
-    }
-    dots.forEach(function (dot, i) {
-      dot.addEventListener("click", function () {
-        goTo(i);
-      });
-    });
-
-    // Touch swipe support
-    var startX = 0;
-    var isSwiping = false;
-    track.addEventListener(
-      "touchstart",
-      function (e) {
-        if (e.touches.length === 1) {
-          startX = e.touches[0].clientX;
-          isSwiping = true;
-        }
-      },
-      { passive: true }
-    );
-    track.addEventListener(
-      "touchend",
-      function (e) {
-        if (!isSwiping) return;
-        isSwiping = false;
-        var diff = e.changedTouches[0].clientX - startX;
-        if (Math.abs(diff) > 40) {
-          goTo(diff < 0 ? index + 1 : index - 1);
-        }
-      },
-      { passive: true }
-    );
-
-    goTo(0);
-  }
-
-  function initLightbox() {
-    var lightbox = document.getElementById("cyLightbox");
-    var lightboxImg = document.getElementById("cyLightboxImg");
-    var closeBtn = document.getElementById("cyLightboxClose");
-    if (!lightbox || !lightboxImg || !closeBtn) return;
-
-    var lightboxVideo = document.createElement("video");
-    lightboxVideo.controls = true;
-    lightboxVideo.autoplay = true;
-    lightboxVideo.loop = true;
-    lightboxVideo.playsInline = true;
-    lightboxVideo.style.display = "none";
-    lightboxVideo.style.maxWidth = "92vw";
-    lightboxVideo.style.maxHeight = "88vh";
-    lightboxVideo.style.borderRadius = "10px";
-    lightboxVideo.style.boxShadow = "0 20px 60px rgba(0, 0, 0, 0.45)";
-    lightbox.appendChild(lightboxVideo);
-
-    function openLightbox(el) {
-      var isVideo = el.tagName.toLowerCase() === "video";
-      if (isVideo) {
-        lightboxImg.style.display = "none";
-        lightboxImg.src = "";
-        lightboxVideo.src = el.currentSrc || el.src;
-        lightboxVideo.style.display = "block";
-        lightboxVideo.play().catch(function () {});
-      } else {
-        lightboxVideo.pause();
-        lightboxVideo.style.display = "none";
-        lightboxVideo.src = "";
-        lightboxImg.src = el.src;
-        lightboxImg.alt = el.alt || "";
-        lightboxImg.style.display = "block";
+      if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2) {
+        current = sections.length - 1;
       }
-      lightbox.classList.add("is-open");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove("is-open");
-      lightbox.setAttribute("aria-hidden", "true");
-      lightboxImg.src = "";
-      lightboxVideo.pause();
-      lightboxVideo.src = "";
-      document.body.style.overflow = "";
-    }
-
-    document.querySelectorAll("[data-zoomable]").forEach(function (el) {
-      el.addEventListener("click", function () {
-        openLightbox(el);
+      links.forEach((link, i) => {
+        if (i === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       });
-    });
-
-    closeBtn.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", function (e) {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
-        closeLightbox();
-      }
-    });
-  }
-
-  function initExperienceModal() {
-    var overlay = document.getElementById("cyExpOverlay");
-    var closeBtn = document.getElementById("cyExpClose");
-    var modalLogos = document.getElementById("cyExpModalLogos");
-    var modalLogo = document.getElementById("cyExpModalLogo");
-    var modalRole = document.getElementById("cyExpModalRole");
-    var modalOrg = document.getElementById("cyExpModalOrg");
-    var modalBody = document.getElementById("cyExpModalBody");
-    var cards = document.querySelectorAll(".exp-node .exp-card");
-
-    if (!overlay || !closeBtn || !modalBody || !cards.length) return;
-
-    var lastTrigger = null;
-
-    function closeExpModal() {
-      overlay.classList.remove("is-open");
-      overlay.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      if (lastTrigger && typeof lastTrigger.focus === "function") {
-        lastTrigger.focus();
-      }
-    }
-
-    cards.forEach(function (card) {
-      card.addEventListener("click", function () {
-        var node = card.closest(".exp-node");
-        if (!node) return;
-        var imgs = card.querySelectorAll(".exp-logo img");
-        var roleEl = card.querySelector(".exp-role");
-        var orgEl = card.querySelector(".exp-org");
-        var detailEl = node.querySelector(".exp-detail-source");
-
-        if (modalLogos && imgs.length) {
-          modalLogos.innerHTML = "";
-          imgs.forEach(function (srcImg) {
-            var clone = document.createElement("img");
-            clone.className = "cy-exp-modal-logo";
-            clone.width = 40;
-            clone.height = 40;
-            clone.src = srcImg.getAttribute("src") || "";
-            clone.alt = srcImg.getAttribute("alt") || "";
-            modalLogos.appendChild(clone);
-          });
-        } else if (modalLogo && imgs[0]) {
-          modalLogo.src = imgs[0].getAttribute("src") || "";
-          modalLogo.alt = imgs[0].getAttribute("alt") || "";
-        }
-        if (modalRole && roleEl) {
-          modalRole.textContent = roleEl.textContent.trim();
-        }
-        if (modalOrg && orgEl) {
-          modalOrg.textContent = orgEl.textContent.trim();
-        }
-        modalBody.innerHTML = detailEl ? detailEl.innerHTML : "";
-
-        lastTrigger = card;
-        overlay.classList.add("is-open");
-        overlay.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-        closeBtn.focus();
-      });
-    });
-
-    closeBtn.addEventListener("click", closeExpModal);
-    overlay.addEventListener("click", function (e) {
-      if (e.target === overlay) closeExpModal();
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && overlay.classList.contains("is-open")) {
-        closeExpModal();
-      }
-    });
-  }
-
-  function initScrollSpy() {
-    var navLinks = document.querySelectorAll(".sidebar-nav-link[data-section]");
-    var sections = document.querySelectorAll(".content-section[id]");
-    if (!navLinks.length || !sections.length || !("IntersectionObserver" in window)) return;
-
-    function setActive(id) {
-      navLinks.forEach(function (link) {
-        link.classList.toggle("is-active", link.dataset.section === id);
-      });
-    }
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: "-20% 0px -65% 0px",
-        threshold: 0,
-      }
-    );
-
-    sections.forEach(function (sec) {
-      observer.observe(sec);
-    });
+    };
+    const openDetail = () => {
+      const item = document.getElementById(location.hash.slice(1));
+      if (item?.matches('details')) item.open = true;
+      setCurrent();
+    };
+    window.addEventListener('hashchange', openDetail);
+    window.addEventListener('scroll', setCurrent, {passive: true});
+    window.addEventListener('resize', setCurrent);
+    openDetail();
   }
 
   function escapeHtml(str) {
@@ -310,62 +64,6 @@
       });
     }
     return { meta: meta, body: body };
-  }
-
-  function initBlogList() {
-    var listEl = document.getElementById("blogPostList");
-    if (!listEl) return;
-
-    fetch("posts/posts.json")
-      .then(function (res) {
-        if (!res.ok) throw new Error("Failed to load posts.json");
-        return res.json();
-      })
-      .then(function (posts) {
-        if (!Array.isArray(posts) || posts.length === 0) {
-          listEl.innerHTML = '<p class="blog-empty">No posts published yet.</p>';
-          return;
-        }
-
-        function formatBlogDate(dateStr) {
-          if (!dateStr) return "";
-          var m = String(dateStr).match(/^(\d{4})-(\d{2})(?:-\d{2})?$/);
-          if (!m) return dateStr;
-          var months = [
-            "January", "February", "March", "April", "May", "June",
-            "July", "August", "September", "October", "November", "December"
-          ];
-          var monthIdx = parseInt(m[2], 10) - 1;
-          if (monthIdx < 0 || monthIdx > 11) return dateStr;
-          return months[monthIdx] + " " + m[1];
-        }
-
-        listEl.innerHTML = posts
-          .map(function (post) {
-            var formattedDate = formatBlogDate(post.date);
-
-            return (
-              '<a class="blog-post-row" href="post.html?slug=' +
-              encodeURIComponent(post.slug) +
-              '">' +
-              '<span class="blog-post-title">' +
-              escapeHtml(post.title) +
-              "</span>" +
-              (formattedDate
-                ? '<time class="blog-post-date" datetime="' +
-                  escapeHtml(post.date) +
-                  '">' +
-                  escapeHtml(formattedDate) +
-                  "</time>"
-                : "") +
-              "</a>"
-            );
-          })
-          .join("");
-      })
-      .catch(function () {
-        listEl.innerHTML = '<p class="blog-empty">Unable to load blog posts.</p>';
-      });
   }
 
   function initPostReader() {
@@ -462,13 +160,6 @@
       });
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    initChatbot();
-    initCarousel();
-    initLightbox();
-    initExperienceModal();
-    initScrollSpy();
-    initBlogList();
-    initPostReader();
-  });
+  initNavigation();
+  initPostReader();
 })();

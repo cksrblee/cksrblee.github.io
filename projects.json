@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "situgraph",
+    "title": "SituGraph",
+    "summary": "Describing 3D scenes from the observer’s point of view for spatial question answering.",
+    "page": "",
+    "video": "",
+    "code": "https://github.com/cksrblee/SituGraph"
+  },
+  {
+    "slug": "aeroloop",
+    "title": "AeroLoop",
+    "summary": "A multi-agent workflow that turns aircraft design requirements into 3D concepts and checks them in simulation.",
+    "page": "",
+    "video": "",
+    "code": "https://github.com/cksrblee/Aeroloop"
+  }
+]

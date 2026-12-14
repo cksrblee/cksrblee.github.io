@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SituGraph · Changyu Lee</title>
+  <meta name="description" content="How SituGraph converts 3D scenes into descriptions from the observer’s point of view.">
+  <meta name="theme-color" content="#060A0E">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261214">
+  <style>
+    .scene {padding: 20px; border-radius: 19px; margin: 28px 0}
+    .scene svg {display: block; width: 100%; max-width: 480px; margin: auto}
+    .scene text {text-anchor: middle; font: 15px Arial, sans-serif; fill: var(--cream)}
+    .scene figcaption {font-size: 14px; color: var(--ice); margin-top: 15px}
+    .controls:not([hidden]) {display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 14px}
+    input {min-width: 0; width: 55%; accent-color: var(--cream)}
+    output {min-width: 4ch; color: var(--cream); font-variant-numeric: tabular-nums}
+    .answer {text-align: center; color: var(--cream); margin-top: 10px}
+    .scene .front text {font-weight: bold; fill: var(--night)}
+    .scene .front rect {fill: var(--cream)}
+    .scene rect {fill: var(--forest); stroke: var(--sage)}
+    @media (max-width:500px) {.scene {padding: 12px}.scene text {font-size: 17px}}
+  </style>
+  <script src="scene.js" defer></script>
+</head>
+<body>
+  <main class="reading">
+    <nav class="subnav" aria-label="Home"><a href="../../#projects">← Projects</a><a href="../../">Changyu Lee</a></nav>
+    <article>
+      <header>
+        <h1>SituGraph</h1>
+        <p>Egocentric scene graph verbalization for 3D question answering</p>
+        <p class="byline"><strong>Changyu Lee</strong>, Hyeonmin Yang, Sungmin Kang, Shengxin Gao, Vrundan Sojitra<br>University of Southern California · CSCI 544</p>
+        <div class="links"><a href="https://github.com/cksrblee/SituGraph">Code</a><a href="https://github.com/cksrblee/SituGraph/blob/main/README.md">Results</a></div>
+      </header>
+      <h2>What’s in front of me?</h2>
+      <p>The answer can change when you turn around, even if nothing in the room moves. We built SituGraph to describe a 3D scene from the observer’s position and heading, then supplied those descriptions to a language model.</p>
+      <figure class="scene glass">
+        <svg viewBox="0 0 440 401" role="img" aria-label="Top view of a chair, table, lamp, sofa and bookshelf around an observer. The shaded sector marks the observer’s forward direction.">
+          <defs><pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#9ab3be" stroke-opacity=".18"/></pattern></defs>
+          <path d="M0 0H440V307H0Z" fill="url(#grid)"/>
+          <g transform="translate(220 207)">
+            <g id="direction" transform="rotate(0)">
+              <path d="M0 0 168.15 -69.65 A182 182 0 0 1 168.15 69.65 Z" fill="#9ab3be" fill-opacity=".2" stroke="#9ab3be" stroke-opacity=".8"/>
+              <path d="M-5-7 11 0 -5 7Z" fill="#dfebdc"/>
+            </g>
+          </g>
+          <!-- Positions use the public sample scene, projected at 62 units per meter. -->
+          <g class="item" data-xy="2,2.5" transform="translate(145.6 163.6)"><rect x="-37" y="-17" width="74" height="34" rx="7"/><text y="5">Chair</text></g>
+          <g class="item front" data-xy="4.5,1.8" transform="translate(300.6 207)"><rect x="-39" y="-17" width="78" height="34" rx="7"/><text y="5">Table</text></g>
+          <g class="item" data-xy="3.2,3.8" transform="translate(220 83)"><rect x="-36" y="-17" width="72" height="34" rx="7"/><text y="5">Lamp</text></g>
+          <g class="item" data-xy="1.5,1" transform="translate(114.6 256.6)"><rect x="-36" y="-17" width="72" height="34" rx="7"/><text y="5">Sofa</text></g>
+          <g class="item" data-xy="3.5,4.5" transform="translate(238.6 39.6)"><rect x="-52" y="-17" width="104" height="34" rx="7"/><text y="5">Bookshelf</text></g>
+          <text x="220" y="232">You</text>
+        </svg>
+        <div class="controls" hidden id="angleControls"><label for="angle">Heading</label><input id="angle" type="range" min="0" max="360" step="5" value="0"><output for="angle" id="degrees">0°</output></div>
+        <div class="answer" aria-live="polite" id="answer">In front of you — table</div>
+        <figcaption>Turn from 0° to 90° to see the forward sector change. This illustration uses a ±22.5° sector and the object centers from our <a href="https://github.com/cksrblee/SituGraph/blob/main/tests/fixtures/sample_scene.json">test scene</a>. The browser calculates the labels geometrically.</figcaption>
+      </figure>
+      <h2>How it works</h2>
+      <p>We express object positions relative to the observer, connect nearby objects through spatial relations, and turn the graph into text. We tested four ways to organize that text, including grouping objects by their direction from the observer.</p>
+      <h2>Where did the descriptions help?</h2>
+      <p>On an 827-example subset of MSQA, SituGraph-Augment V3 scored <strong>47.50% on counting</strong> compared with 33.46% for MSR3D. Its overall score was lower, at 53.33% versus 56.48%. The improvement on counting did not carry over to every type of question.</p>
+    </article>
+    <footer>© Changyu Lee <a href="../../#projects">All projects ↑</a></footer>
+  </main>
+</body>
+</html>
