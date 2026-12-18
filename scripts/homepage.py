@@ -16,7 +16,7 @@ def link_to(value):
     return escape(value, quote=True)
 
 
-IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
+IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".svg"}
 VIDEOS = {".mp4", ".webm"}
 
 
@@ -63,14 +63,14 @@ def project(item):
     destination = page or video or code or cover
     if not destination:
         raise ValueError(f"Add a page, image, video or code link for {title}")
-    output = ['<article class="project">', f'  <h3><a href="{destination}">{title}</a></h3>']
-    if summary:
-        output.append(f"  <p>{summary}</p>")
+    output = ['<article class="project">']
 
-    def image_tag(index):
+    def image_tag(index, thumb=False):
         src = images[index]
         alt = escape(item["alt"]) if index == 0 and item.get("alt") else f"{title} preview {index+1}"
-        return (f'<a class="project-image" href="{src}"><img loading="lazy" decoding="async" '
+        cls = "project-thumb" if thumb else "project-image"
+        href = destination if thumb else src
+        return (f'<a class="{cls}" href="{href}"><img loading="lazy" decoding="async" '
                 f'src="{src}" alt="{alt}"></a>')
 
     def player(index):
@@ -80,18 +80,26 @@ def project(item):
                 f'src="{clips[index]}"{poster}></video>')
 
     if clips:
-        output.append("  " + player(0))
+        output.append(f'  <div class="project-thumb project-thumb--video">{player(0)}</div>')
     elif cover:
-        output.append("  " + image_tag(0))
+        output.append("  " + image_tag(0, thumb=True))
+    else:
+        output.append(f'  <a class="project-thumb project-thumb--placeholder" href="{destination}" aria-hidden="true" tabindex="-1"><span>{title}</span></a>')
+
+    output.append('  <div class="project-body">')
+    output.append(f'    <h3><a href="{destination}">{title}</a></h3>')
+    if summary:
+        output.append(f"    <p>{summary}</p>")
     if len(images) > 1 or len(clips) > 1:
-        output.append('  <details class="media-more"><summary>More images and videos</summary>')
-        output.extend("    " + image_tag(i) for i in range(1, len(images)))
-        output.extend("    " + player(i) for i in range(1, len(clips)))
-        output.append("  </details>")
+        output.append('    <details class="media-more"><summary>More images and videos</summary>')
+        output.extend("      " + image_tag(i) for i in range(1, len(images)))
+        output.extend("      " + player(i) for i in range(1, len(clips)))
+        output.append("    </details>")
     links = [f'<a href="{href}">{label}</a>' for href, label in (
         (page, "Project page"), (video, "Video"), (cover if clips else "", "Image"), (code, "Code")) if href]
     if links:
-        output.append('  <div class="links">' + "".join(links) + "</div>")
+        output.append('    <div class="links">' + "".join(links) + "</div>")
+    output.append("  </div>")
     output.append("</article>")
     return "\n".join(output)
 
