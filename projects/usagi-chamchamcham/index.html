@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usagi Cham-Cham-Cham (MR) · Changyu Lee</title>
+  <meta name="description" content="Passthrough Mixed Reality game on Meta Quest 3 featuring live depth-raycast desk detection, MRUK 3D spatial grounding, OVRSkeleton hand-tracking pointing, and local voice beat detection.">
+  <meta name="theme-color" content="#F4F8F2">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261219zb">
+  <style>
+    .lead {font-size: 18px; line-height: 1.48; color: var(--forest)}
+    .reading .byline {line-height: 1.65; margin-bottom: 10px}
+    .reading .byline strong {font-weight: 600; color: var(--night)}
+    .role-note {font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px}
+    .role-note strong {color: var(--forest); font-weight: 600}
+    .hero-demo, .debug-demo {
+      margin: 22px 0 24px; padding: 14px; border-radius: 18px;
+      background: rgb(255 255 255 / 72%); border: 1px solid rgb(21 44 37 / 13%);
+      box-shadow: 0 8px 24px rgb(15 34 29 / 7%);
+    }
+    .hero-demo video, .debug-demo img {
+      display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+      border-radius: 11px; background: #0b1210;
+    }
+    .hero-demo figcaption, .debug-demo figcaption {
+      font-size: 13.2px; line-height: 1.55; color: var(--muted); margin-top: 11px;
+    }
+    .callout {
+      margin: 22px 0; padding: 14px 18px; border-radius: 0 12px 12px 0;
+      border-left: 3px solid var(--wine-soft);
+      background: linear-gradient(120deg, rgb(223 235 220 / 62%), rgb(255 255 255 / 72%));
+      color: var(--forest); font-size: 15px; line-height: 1.62;
+    }
+    .callout strong {color: var(--wine)}
+    .card-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 6px}
+    .card-grid--three {grid-template-columns: repeat(3, minmax(0, 1fr))}
+    .card {
+      padding: 15px 16px; border-radius: 13px;
+      background: rgb(255 255 255 / 68%); border: 1px solid rgb(21 44 37 / 13%);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 85%);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .card-tags {display: flex; flex-wrap: wrap; align-items: center; gap: 6px}
+    .card-label {
+      display: inline-block; font-size: 11.2px; font-weight: 600; letter-spacing: .02em;
+      padding: 1px 7px; border-radius: 5px;
+      background: var(--cream); color: var(--forest); border: 1px solid rgb(21 44 37 / 14%);
+    }
+    .card-label.alt {background: rgb(154 179 190 / 34%); color: var(--night); border-color: rgb(42 72 85 / 20%)}
+    .card-label.wine-tint {background: rgb(87 41 61 / 12%); color: var(--wine); border-color: rgb(87 41 61 / 20%)}
+    .card h4 {margin: 0; font-size: 14.8px; font-weight: 600; color: var(--night)}
+    .card p {margin: 0; font-size: 13.4px; line-height: 1.54; color: var(--text)}
+    .stage-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 8px}
+    .stage-card {
+      margin: 0; padding: 10px; border-radius: 13px;
+      background: rgb(255 255 255 / 70%); border: 1px solid rgb(21 44 37 / 13%);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .stage-card a {display: block; overflow: hidden; border-radius: 8px; background: #0b1210}
+    .stage-card img {display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover}
+    .stage-card figcaption {font-size: 12.6px; line-height: 1.48; color: var(--muted)}
+    .stage-card figcaption strong {display: block; color: var(--night); font-size: 13px; margin-bottom: 2px}
+    .config-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px;
+      margin: 14px 0; padding: 15px 18px; border-radius: 13px;
+      background: rgb(255 255 255 / 62%); border: 1px solid rgb(21 44 37 / 13%);
+    }
+    .config-grid dt {font-size: 11.8px; font-weight: 600; letter-spacing: .02em; color: var(--muted); text-transform: uppercase}
+    .config-grid dd {margin: 2px 0 0; font-size: 13.6px; color: var(--text); line-height: 1.48}
+    .rel-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .84em; padding: 1px 5px; border-radius: 4px;
+      background: rgb(21 44 37 / 7%); color: var(--forest);
+    }
+    @media (max-width: 720px) {
+      .card-grid--three {grid-template-columns: 1fr}
+    }
+    @media (max-width: 640px) {
+      .card-grid, .stage-grid, .config-grid {grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+<body>
+  <main class="reading">
+    <nav class="subnav" aria-label="Home"><a href="../../#projects">← Projects</a><a href="../../">Changyu Lee</a></nav>
+    <article>
+      <header>
+        <h1>Usagi Cham-Cham-Cham (MR)</h1>
+        <p class="lead">Desk-Anchored Mixed Reality Mini-Game Combining Spatial Desk Recognition, Hand-Tracking Pointing, and Low-Latency Voice Beats</p>
+        <p class="byline"><strong>Changyu Lee</strong> · Personal Mixed Reality Project · 2026<br>Built for Meta Quest 3 Passthrough MR with Unity &amp; Meta XR SDK</p>
+        <p class="role-note"><strong>Scope:</strong> End-to-end Unity XR development — live markerless plane detection &amp; MRUK room-scene integration, physics-grounded character desk landing, real-time hand-skeleton pointing recognition, head-turn dodge judging, and local audio beat detection.</p>
+        <div class="project-stack" aria-label="Tech stack">
+          <span>Unity</span><span>C#</span><span>Meta XR SDK</span><span>MRUK</span><span>Hand Tracking</span><span>Passthrough MR</span>
+        </div>
+      </header>
+
+      <figure class="hero-demo">
+        <video controls playsinline preload="metadata" poster="assets/gameplay-poster.jpg" aria-label="Full Meta Quest 3 Passthrough MR gameplay of Usagi Cham-Cham-Cham">
+          <source src="assets/gameplay-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Full Passthrough MR Gameplay (Meta Quest 3 · 42s, with audio):</strong> clean player-facing view with debug wireframes hidden — desk surface scanning, Usagi leaping onto the real desk behind the keyboard, voice-paced <em>“Cham, Cham, Cham!”</em> rounds, first-person head-turn dodging, and live cyan <span class="rel-code">OVRSkeleton</span> hand-tracking pointing.</figcaption>
+      </figure>
+
+      <h2>Overview</h2>
+      <p><strong>Usagi Cham-Cham-Cham</strong> is a first-person Mixed Reality interaction prototype built on Meta Quest 3. Rather than floating UI in empty space, the game detects the user’s real desk, drops a 3D character physically onto that surface, and turns natural body cues—turning your head, pointing a finger, and chanting <em>“Cham, Cham, Cham!”</em>—into a controller-free spatial game loop.</p>
+      <p>The project keeps the player-facing passthrough view clean and playful while running a full real-time spatial perception, desk physics, and multimodal input stack underneath.</p>
+
+      <h2>Under the Hood: Spatial &amp; Desk Recognition</h2>
+      <p>To make Usagi reliably find and land on a real physical desk across different rooms—even when a user has not run Quest Space Setup—I built and benchmarked two complementary spatial perception paths and visualized them with a toggleable debug layer (<span class="rel-code">ScenePlaneVisualizer</span> &amp; <span class="rel-code">_debugVisualizeSpaceAndPlanes</span>).</p>
+
+      <figure class="debug-demo">
+        <img src="assets/spatial-debug.gif" alt="Behind-the-scenes spatial recognition debug visualization: live markerless plane detection wireframes with RMS error, green live desk plane without room scan, and 3D MRUK glowing cyan desk mesh with Usagi landing on top">
+        <figcaption><strong>Spatial recognition debug view (internal development builds):</strong> (1) real-time vertical monitor &amp; horizontal desk plane fitting with millimeter RMS readouts, (2) markerless <em>no-room-scan</em> green desk plane detection with Usagi leaping onto it, and (3) Quest 3 MRUK 3D spatial planes with Usagi bouncing on the glowing cyan desk collider.</figcaption>
+      </figure>
+
+      <div class="card-grid card-grid--three">
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label">Built &amp; Tested</span>
+            <span class="card-label alt">No Room Scan</span>
+          </div>
+          <h4>1. Live Depth-Raycast Plane Fitting</h4>
+          <p>Cast an 8×8 (64-ray) grid via MRUK <span class="rel-code">EnvironmentRaycastManager</span> time-sliced at 4 rows/frame (<span class="rel-code">0.18s</span> cadence, switching to lazy head-motion rescans after surfaces stabilize). Built <span class="rel-code">LivePlaneFitter</span> to cluster hits (<span class="rel-code">2.5 cm</span> tolerance, <span class="rel-code">≥6</span> hits), refine plane normals via dominant-axis least squares instead of noisy per-ray averages, verify millimeter RMS error, and smooth tracked planes with <span class="rel-code">LivePlaneTracker</span> (<span class="rel-code">τ=0.28s</span>).</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label">Room-First Hybrid</span>
+            <span class="card-label alt">MRUK Scene API</span>
+          </div>
+          <h4>2. Saved 3D Room Scene &amp; Fallback</h4>
+          <p>Tested Quest 3’s saved 3D Room Scene (<span class="rel-code">MRUK</span> + <span class="rel-code">EffectMesh</span>) for full-room semantic walls, desks, and furniture volumes. Combined both in <span class="rel-code">LivePlaneDetector</span> as a <strong>Room-First → Live Depth-Raycast Fallback</strong> pipeline so the game never blocks on forced Space Setup.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label wine-tint">Desk Grounding</span>
+            <span class="card-label">Physics Jump</span>
+          </div>
+          <h4>3. Desk Filtering &amp; Usagi Landing</h4>
+          <p><span class="rel-code">SpatialPhysicsAgent</span> filters horizontal colliders to an eye-relative desk height band (<span class="rel-code">0.15–0.95 m</span> below eye level, rejecting the floor), waits for a <span class="rel-code">0.6–0.8s</span> settling window so the measured plane stabilizes, fits Usagi’s <span class="rel-code">CapsuleCollider</span> to renderer bounds, and launches a <span class="rel-code">0.9s</span> parabolic jump (<span class="rel-code">JumpOnto(desk)</span>) facing the player.</p>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <figure class="stage-card">
+          <a href="assets/01-plane-scan.png"><img loading="lazy" decoding="async" src="assets/01-plane-scan.png" alt="Live markerless plane detection wireframe over monitor and desk showing tracked vertical plane bounds and RMS error"></a>
+          <figcaption><strong>Depth-Raycast Plane Diagnostics</strong>Tracked monitor (<span class="rel-code">VERTICAL</span>, RMS mm) and desk (<span class="rel-code">HORIZONTAL</span>) wireframes during scanning tests.</figcaption>
+        </figure>
+        <figure class="stage-card">
+          <a href="assets/02-live-no-room-scan.png"><img loading="lazy" decoding="async" src="assets/02-live-no-room-scan.png" alt="Live plane detection without room scan showing green wireframe desk plane while Usagi jumps onto it"></a>
+          <figcaption><strong>No-Room-Scan Live Desk Jump</strong>Usagi leaping directly onto a live green wireframe desk collider built solely from depth raycasts.</figcaption>
+        </figure>
+        <figure class="stage-card">
+          <a href="assets/03-room-mesh-jump.png"><img loading="lazy" decoding="async" src="assets/03-room-mesh-jump.png" alt="Usagi bouncing on top of the glowing cyan 3D MRUK desk volume surrounded by colored spatial planes"></a>
+          <figcaption><strong>MRUK 3D Desk &amp; Room Planes</strong>Validating character physics and desk height filtering against Quest 3’s 3D semantic room geometry.</figcaption>
+        </figure>
+        <figure class="stage-card">
+          <a href="assets/04-hand-tracking.png"><img loading="lazy" decoding="async" src="assets/04-hand-tracking.png" alt="Real-time cyan hand-tracking bone skeleton overlay over the player's real hand pointing at Usagi"></a>
+          <figcaption><strong>OVRSkeleton Hand-Tracking Overlay</strong>Real-time 5-finger cyan bone visualization aligned with the exact pointing classifier used for judging.</figcaption>
+        </figure>
+      </div>
+
+      <h2>Multimodal Interaction Stack</h2>
+      <div class="card-grid card-grid--three">
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label wine-tint">Hand Tracking</span>
+            <span class="card-label">OVRSkeleton</span>
+          </div>
+          <h4>Pointing Pose Recognition</h4>
+          <p><span class="rel-code">ChamPointReader</span> &amp; <span class="rel-code">ChamHandVisualizer</span> support both OpenXR (<span class="rel-code">XRHand_*</span>) and OVR (<span class="rel-code">Hand_*</span>) skeletons. Uses asymmetric yaw thresholds (<span class="rel-code">25°</span> left / <span class="rel-code">15°</span> right) for natural wrist ergonomics, falls back to <span class="rel-code">OVRHand.PointerPose</span> when partially occluded, and applies an <span class="rel-code">80ms</span> hold filter against jitter.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label alt">Local Audio DSP</span>
+            <span class="card-label">~10 ms</span>
+          </div>
+          <h4>Low-Latency Voice Beats</h4>
+          <p>Cloud ASR adds hundreds of milliseconds of latency and breaks game rhythm. <span class="rel-code">ChamVoiceBeatDetector</span> runs a local <span class="rel-code">16 kHz</span> RMS energy onset detector over the Quest mic with an adaptive noise-floor ratio (<span class="rel-code">4×</span>) and <span class="rel-code">160ms</span> refractory gating to detect each <em>“Cham”</em> syllable within ~10 ms.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label">Head Tracking</span>
+            <span class="card-label wine-tint">Egocentric Frame</span>
+          </div>
+          <h4>First-Person Head-Turn Dodge</h4>
+          <p>Captures a per-round player-to-Usagi forward vector so head-turn dodge angles (<span class="rel-code">≥18°</span> yaw via <span class="rel-code">OVRCameraRig</span>) and pointing directions remain accurate from any seating posture, paired with head-anchored world-space banners and scoreboards.</p>
+        </div>
+      </div>
+
+      <h2>Implementation Summary</h2>
+      <dl class="config-grid">
+        <div>
+          <dt>Target Hardware</dt>
+          <dd>Meta Quest 3 (Color Passthrough MR, OpenXR Single Pass Instanced)</dd>
+        </div>
+        <div>
+          <dt>Engine &amp; SDKs</dt>
+          <dd>Unity (URP), C#, Meta XR Core SDK, Meta XR Interaction SDK, MRUK</dd>
+        </div>
+        <div>
+          <dt>Spatial Perception Modules</dt>
+          <dd><span class="rel-code">LivePlaneDetector</span>, <span class="rel-code">LivePlaneFitter</span>, <span class="rel-code">LivePlaneTracker</span>, <span class="rel-code">ScenePlaneVisualizer</span>, <span class="rel-code">SpatialPhysicsAgent</span></dd>
+        </div>
+        <div>
+          <dt>Gameplay &amp; Input Modules</dt>
+          <dd><span class="rel-code">ChamChamChamGameManager</span>, <span class="rel-code">ChamPointReader</span>, <span class="rel-code">ChamHandVisualizer</span>, <span class="rel-code">ChamVoiceBeatDetector</span></dd>
+        </div>
+      </dl>
+
+      <footer><a href="../../#projects">← Back to Projects</a><a href="#top">Top ↑</a></footer>
+    </article>
+  </main>
+</body>
+</html>

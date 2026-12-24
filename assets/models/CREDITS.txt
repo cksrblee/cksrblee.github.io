@@ -1,0 +1,8 @@
+3D model credit (required by CC-BY 4.0 — include this wherever you share or ship the work):
+
+This work is based on "Usagi (Chiikawa)" (https://sketchfab.com/3d-models/usagi-chiikawa-4353fc3c1f664784bfd33608c6cff125)
+by znkim (https://sketchfab.com/zinookeem) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
+Changes: re-scaled and re-centered, rigged (18-bone skeleton, skin weights) and animated (22 clips).
+
+Note: the CC-BY license covers the 3D model as made by its author. The character Usagi from "Chiikawa"
+is created by Nagano; rights to the character itself are separate from this model license.

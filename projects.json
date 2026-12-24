@@ -1,0 +1,198 @@
+[
+  {
+    "slug": "situgraph",
+    "tier": "featured",
+    "title": "SituGraph",
+    "question": "Can egocentric 3D scene graph verbalization strengthen situated reasoning in VLMs?",
+    "summary": "Egocentric scene graph verbalization for situated 3D QA on MSQA, lifting counting by +14.04 points over the MSR3D reference with zone-clustered augmentation.",
+    "stack": [
+      "PyTorch",
+      "LoRA",
+      "3D Scene Graph"
+    ],
+    "page": "",
+    "video": "",
+    "code": "https://github.com/cksrblee/SituGraph"
+  },
+  {
+    "slug": "usagi-chamchamcham",
+    "manual": true,
+    "tier": "featured",
+    "title": "Usagi Cham-Cham-Cham (MR)",
+    "question": "How can live plane scanning, spatial understanding, and hand tracking drive embodied MR play?",
+    "year": "2026",
+    "tags": [
+      "Mixed Reality",
+      "Meta Quest 3"
+    ],
+    "summary": "Passthrough MR game on Meta Quest 3 combining live depth-raycast & MRUK desk plane recognition (Usagi leaping onto the physical desk), OVRSkeleton hand-tracking pointing, head-turn dodging, and ~10 ms local voice beat detection.",
+    "stack": [
+      "Unity",
+      "C#",
+      "Meta XR SDK",
+      "Spatial Recognition",
+      "Hand Tracking"
+    ],
+    "page": "projects/usagi-chamchamcham/",
+    "alt": "Usagi Cham-Cham-Cham Mixed Reality gameplay showing desk surface recognition, Usagi leaping onto the real desk, CHAM attack, and cyan hand-tracking skeleton pointing"
+  },
+  {
+    "slug": "buddyz",
+    "title": "Buddyz - Sejong Univ. Project",
+    "tier": "featured",
+    "order": 1,
+    "question": "How can we optimize real-time VR performance on standalone headsets?",
+    "tags": [
+      "VR Project",
+      "Sejong University"
+    ],
+    "summary": "Independently developed a whole VR app and optimized a high-performance VR application (5 FPS → 21 FPS) for Meta Quest 3, in collaboration with Sejong University's Graduate School of Metaverse as part of an industry-academic project.",
+    "stack": [
+      "Unity",
+      "C#",
+      "Meta Interaction SDK"
+    ],
+    "page": "projects/buddyz/",
+    "video": "https://youtu.be/bd4PqdOd_x8"
+  },
+  {
+    "slug": "bid-am",
+    "title": "BID:AM (BID ART METAVERSE)",
+    "tier": "standard",
+    "order": 2,
+    "question": "What spatial social value makes a 3D metaverse compelling beyond games?",
+    "year": "2023",
+    "award": "Excellence Award",
+    "tags": [
+      "2023 Metaverse Developer Contest"
+    ],
+    "summary": "Mobile 3D NFT art auction and social gallery metaverse combining Photon PUN 2 multiplayer rooms & buffered RPC exhibition, a Flask/SQLite real-time bidding server, and Ethereum Sepolia smart-contract settlement via MetaMask.",
+    "stack": [
+      "Unity",
+      "Photon",
+      "Flask"
+    ],
+    "video": "https://youtu.be/fEXNxyNv41E?si=olHofOv2OkFoVxgX"
+  },
+  {
+    "slug": "pav-competition-2022",
+    "title": "2022 International PAV Competition",
+    "tier": "standard",
+    "order": 3,
+    "question": "How can onboard vision guide autonomous precision landing for VTOL drones?",
+    "award": "Grand Prize",
+    "summary": "Changyu Lee : Computer Vision Team; Autonomous Landing Mission",
+    "stack": [
+      "Python",
+      "OpenCV",
+      "MAVLink"
+    ],
+    "video": "https://youtu.be/YCWYChzLZZU?si=VQ17Vd98swynrG2s",
+    "article": "https://mobile.newsis.com/view.html?ar_id=NISX20221023_0002057775#_PA"
+  },
+  {
+    "slug": "novel-autogen",
+    "title": "Novel AutoGen: A Memory-Augmented Multi-LLM Agent for Long-Form Web Novel Generation",
+    "tier": "standard",
+    "order": 4,
+    "question": "How can memory-augmented multi-agents keep million-token stories coherent?",
+    "year": "2023",
+    "tags": [
+      "Nestyle Intelligence"
+    ],
+    "summary": "The Novel Autogen project is a project to develop an AI co-writing agent that combines LLMs, RAG technology, and a custom agent memory system that mimics human cognitive processes to support human writers in planning, scene design, and writing for long-form web novels.",
+    "stack": [
+      "LangChain",
+      "ChromaDB",
+      "FastAPI"
+    ],
+    "article": "https://www.businesskorea.co.kr/news/articleView.html?idxno=206611"
+  },
+  {
+    "slug": "aeroloop",
+    "title": "AeroLoop",
+    "tier": "featured",
+    "question": "Can multi-agent workflows translate aircraft requirements into verified 3D concepts?",
+    "year": "2026",
+    "tags": [
+      "DOCH Inc",
+      "Aerospace"
+    ],
+    "summary": "A multi-agent workflow that turns aircraft design requirements into 3D concepts and checks them in simulation.",
+    "stack": [
+      "Python",
+      "LangGraph",
+      "OpenVSP"
+    ],
+    "code": "https://github.com/cksrblee/Aeroloop"
+  },
+  {
+    "slug": "dnb-ai-management-strategy",
+    "title": "DNB AI Management Strategy & 10 Issue-Solving Platform",
+    "short_title": "DNB AI Management Strategy",
+    "tier": "compact",
+    "order": 900,
+    "question": "How can AI turn business diagnostics into actionable strategy?",
+    "year": "2026",
+    "tags": [
+      "DnB Partners"
+    ],
+    "summary": "AI advisory platform turning SME data into 10 issue solutions and strategy reports.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "LLM Workflow"
+    ],
+    "site": "https://report.dnbpartners.co.kr/landing"
+  },
+  {
+    "slug": "bookaroon",
+    "title": "Bookaroon",
+    "tier": "compact",
+    "order": 901,
+    "question": "How can LLMs power cost-efficient creative writing at scale?",
+    "tags": [
+      "Nestyle Intelligence"
+    ],
+    "summary": "AI publishing platform powering end-to-end e-book and video-book creation with LLMs.",
+    "stack": [
+      "PyTorch",
+      "LangChain",
+      "FastAPI"
+    ],
+    "site": "https://www.bookaroon.com/"
+  },
+  {
+    "slug": "auto-patent",
+    "title": "Auto-Patent",
+    "tier": "compact",
+    "order": 902,
+    "year": "2023",
+    "tags": [
+      "SKT & OPENAI Prompt-er Day 2023"
+    ],
+    "summary": "LLM + RAG agent using KIPRIS patent data to draft patent specs and filing reports.",
+    "stack": [
+      "OpenAI API",
+      "RAG",
+      "KIPRIS API"
+    ]
+  },
+  {
+    "slug": "patient-medication-guidance",
+    "title": "Patient Medication Guidance Application",
+    "tier": "compact",
+    "order": 903,
+    "year": "2021",
+    "award": "2nd Prize by President of Konkuk University",
+    "tags": [
+      "KU Medical Hackathon"
+    ],
+    "summary": "Android guide app flagging food–drug interactions via food search or barcode scan.",
+    "stack": [
+      "Android",
+      "Java",
+      "Public Data API"
+    ]
+  }
+]

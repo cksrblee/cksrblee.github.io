@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buddyz · Changyu Lee</title>
+  <meta name="description" content="Standalone Meta Quest 3 VR companion-care application built in Unity URP with Meta XR Interaction SDK, NavMesh companion AI, custom Hangul VR IME, spatial UI architecture, and Vulkan/Multiview mobile optimization (5 to 21 FPS).">
+  <meta name="theme-color" content="#F4F8F2">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261222">
+  <style>
+    .lead {font-size: 18px; line-height: 1.48; color: var(--forest)}
+    .reading .byline {line-height: 1.65; margin-bottom: 10px}
+    .reading .byline strong {font-weight: 600; color: var(--night)}
+    .role-note {font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px}
+    .role-note strong {color: var(--forest); font-weight: 600}
+    .reading h3 {margin: 22px 0 8px; font-size: 16.5px; color: var(--forest)}
+    .hero-demo {
+      margin: 22px 0 24px; padding: 14px; border-radius: 18px;
+      background: rgb(255 255 255 / 72%); border: 1px solid rgb(21 44 37 / 13%);
+      box-shadow: 0 8px 24px rgb(15 34 29 / 7%);
+    }
+    .video-frame {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      border-radius: 11px; overflow: hidden; background: #0b1210;
+    }
+    .video-frame iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+    .hero-demo figcaption {
+      font-size: 13.2px; line-height: 1.55; color: var(--muted); margin-top: 11px;
+    }
+    .callout {
+      margin: 22px 0; padding: 14px 18px; border-radius: 0 12px 12px 0;
+      border-left: 3px solid var(--wine-soft);
+      background: linear-gradient(120deg, rgb(223 235 220 / 62%), rgb(255 255 255 / 72%));
+      color: var(--forest); font-size: 14.8px; line-height: 1.62;
+    }
+    .callout strong {color: var(--wine)}
+    .stats {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin: 18px 0 22px}
+    .stat {
+      padding: 14px 15px; border-radius: 14px;
+      background: linear-gradient(140deg, rgb(255 255 255 / 78%), rgb(223 235 220 / 56%));
+      border: 1px solid rgb(21 44 37 / 14%);
+    }
+    .stat-num {font-family: var(--serif); font-size: 24px; line-height: 1.15; color: var(--forest); font-variant-numeric: lining-nums tabular-nums}
+    .stat-num.accent {color: var(--wine-soft)}
+    .stat-title {font-size: 12.8px; font-weight: 600; color: var(--night); margin-top: 6px}
+    .stat-sub {font-size: 12px; line-height: 1.42; color: var(--muted); margin-top: 2px}
+    .diagram {
+      padding: 18px; border-radius: 18px; margin: 22px 0;
+      background: rgb(255 255 255 / 70%); border: 1px solid rgb(21 44 37 / 13%);
+      box-shadow: 0 6px 20px rgb(15 34 29 / 6%);
+    }
+    .diagram svg {display: block; width: 100%; height: auto}
+    .diagram figcaption {font-size: 13px; line-height: 1.54; color: var(--muted); margin-top: 12px}
+    .card-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 8px}
+    .card-grid--three {grid-template-columns: repeat(3, minmax(0, 1fr))}
+    .card {
+      padding: 15px 16px; border-radius: 13px;
+      background: rgb(255 255 255 / 68%); border: 1px solid rgb(21 44 37 / 13%);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 85%);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .card-tags {display: flex; flex-wrap: wrap; align-items: center; gap: 6px}
+    .card-label {
+      display: inline-block; font-size: 11.2px; font-weight: 600; letter-spacing: .02em;
+      padding: 1px 7px; border-radius: 5px;
+      background: var(--cream); color: var(--forest); border: 1px solid rgb(21 44 37 / 14%);
+    }
+    .card-label.alt {background: rgb(154 179 190 / 34%); color: var(--night); border-color: rgb(42 72 85 / 20%)}
+    .card-label.wine-tint {background: rgb(87 41 61 / 12%); color: var(--wine); border-color: rgb(87 41 61 / 20%)}
+    .card h4 {margin: 0; font-size: 14.6px; font-weight: 600; color: var(--night)}
+    .card p {margin: 0; font-size: 13.3px; line-height: 1.54; color: var(--text)}
+    .stage-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 8px}
+    .stage-card {
+      margin: 0; padding: 10px; border-radius: 13px;
+      background: rgb(255 255 255 / 70%); border: 1px solid rgb(21 44 37 / 13%);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .stage-card a {display: block; overflow: hidden; border-radius: 8px; background: #0b1210}
+    .stage-card img {display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover}
+    .stage-card--bath img {object-position: center 62%}
+    .stage-card figcaption {font-size: 12.6px; line-height: 1.48; color: var(--muted)}
+    .stage-card figcaption strong {display: block; color: var(--night); font-size: 13px; margin-bottom: 2px}
+    .table-wrap {
+      overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0 10px;
+      border-radius: 13px; border: 1px solid rgb(21 44 37 / 14%); background: rgb(255 255 255 / 70%);
+    }
+    .tech-table {width: 100%; border-collapse: collapse; font-size: 13.2px; min-width: 520px}
+    .tech-table th, .tech-table td {
+      padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top;
+    }
+    .tech-table th {font-weight: 600; font-size: 12.2px; color: var(--forest); background: rgb(223 235 220 / 56%)}
+    .tech-table tr:last-child td {border-bottom: 0}
+    .tech-table td:first-child {font-weight: 600; color: var(--night); white-space: nowrap}
+    .snippet {
+      margin: 12px 0; padding: 12px 14px; border-radius: 10px;
+      background: rgb(21 44 37 / 5%); border: 1px solid rgb(21 44 37 / 11%);
+      font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--forest); overflow-x: auto; white-space: pre;
+    }
+    .config-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px;
+      margin: 14px 0; padding: 15px 18px; border-radius: 13px;
+      background: rgb(255 255 255 / 62%); border: 1px solid rgb(21 44 37 / 13%);
+    }
+    .config-grid dt {font-size: 11.8px; font-weight: 600; letter-spacing: .02em; color: var(--muted); text-transform: uppercase}
+    .config-grid dd {margin: 2px 0 0; font-size: 13.4px; color: var(--text); line-height: 1.5}
+    .rel-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .84em; padding: 1px 5px; border-radius: 4px;
+      background: rgb(21 44 37 / 7%); color: var(--forest);
+    }
+    .retro-list {padding-left: 19px; margin: 10px 0 6px; font-size: 14px; line-height: 1.6; color: var(--text)}
+    .retro-list li + li {margin-top: 6px}
+    @media (max-width: 760px) {
+      .stats {grid-template-columns: repeat(2, minmax(0, 1fr))}
+      .card-grid--three {grid-template-columns: 1fr}
+    }
+    @media (max-width: 640px) {
+      .card-grid, .stage-grid, .config-grid {grid-template-columns: 1fr}
+      .diagram {padding: 12px}
+    }
+  </style>
+</head>
+<body id="top">
+  <main class="reading">
+    <nav class="subnav" aria-label="Home"><a href="../../#projects">← Projects</a><a href="../../">Changyu Lee</a></nav>
+    <article>
+      <header>
+        <h1>Buddyz</h1>
+        <p class="lead">Standalone VR Companion-Care Application on Meta Quest 3 — End-to-End Unity XR Architecture, Spatial UI Systems, and Mobile VR Optimization</p>
+        <p class="byline"><strong>Changyu Lee</strong> · Industry-Academic VR Project · 2024<br>Sejong University Graduate School of Metaverse · 1 Engineer &amp; 4 Designers · 3-Month Development</p>
+        <p class="role-note"><strong>Scope:</strong> Sole Unity &amp; XR engineer responsible for the entire 5-scene standalone Meta Quest 3 build — cross-scene state persistence, Meta XR Interaction SDK UI and physical object interactions, NavMesh companion AI, a custom Korean/English/Symbol VR IME keyboard, SMTP adoption-card delivery, and mobile Vulkan/URP performance optimization.</p>
+        <div class="links">
+          <a href="https://youtu.be/bd4PqdOd_x8">Full Gameplay Video</a>
+        </div>
+        <div class="project-stack" aria-label="Tech stack">
+          <span>Unity 2022.3 URP</span><span>C#</span><span>Meta XR SDK v62</span><span>Meta Interaction SDK</span><span>Vulkan · Multiview</span><span>NavMesh AI</span>
+        </div>
+      </header>
+
+      <figure class="hero-demo">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/bd4PqdOd_x8" title="Buddyz final Meta Quest 3 VR gameplay demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <figcaption><strong>Full Meta Quest 3 VR Gameplay Demo:</strong> complete playthrough across all five build scenes — VR onboarding &amp; custom Hangul keyboard entry, living-room haptic petting, three-stage bathroom grooming, leash-guided meadow walk with water/snack missions, and shelter dog matching. <a href="https://youtu.be/bd4PqdOd_x8">Open on YouTube ↗</a></figcaption>
+      </figure>
+
+      <h2>Overview</h2>
+      <p>Buddyz is a standalone Meta Quest 3 VR game built around virtual temporary fostering of an abandoned dog. By guiding players through everyday care routines—petting in the living room, brushing/showering/blow-drying in the bathroom, and walking and feeding along a lakeside meadow—the experience builds attachment toward a virtual companion and closes by pairing the player with a real shelter dog from Gangneung Animal Care Center for adoption newsletter opt-in.</p>
+      <p>Alongside the public experience, the build also served as an academic testbed (<span class="rel-code">Experiment_Intro.unity</span> and <span class="rel-code">cinematic.unity</span>) for Sejong University studies measuring human-character affinity and VR cybersickness.</p>
+
+      <blockquote class="callout">
+        <strong>Core engineering challenge:</strong> Shipping a designer-driven, asset-dense 3D indoor/outdoor VR world on standalone mobile Quest 3 hardware as the sole developer—lifting runtime frame rate <strong>4.2× (5 → 21 FPS)</strong> in foliage-heavy scenes while supporting continuous UX revisions across three spatial UI anchor layers.
+      </blockquote>
+
+      <div class="stats" aria-label="Key technical metrics">
+        <div class="stat">
+          <div class="stat-num accent">5 → 21 FPS</div>
+          <div class="stat-title">Quest 3 Frame Uplift</div>
+          <div class="stat-sub">4.2× gain via Vulkan, Multiview, URP Forward Medium &amp; baked GI</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5 Scenes</div>
+          <div class="stat-title">End-to-End Flow</div>
+          <div class="stat-sub">Intro → Home → Indoor → Outdoor → Ending (+ study scenes)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3 Loops</div>
+          <div class="stat-title">Physical Care Games</div>
+          <div class="stat-sub">Haptic petting, 3-step grooming FSM, NavMesh leash walk</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">19×21×28</div>
+          <div class="stat-title">Custom VR Hangul IME</div>
+          <div class="stat-sub">4-state Unicode 0xAC00 automaton with coda-onset splitting</div>
+        </div>
+      </div>
+
+      <h2>System Architecture</h2>
+      <p>To keep rapid designer iterations isolated per environment while preserving user profile and progression state across scene transitions, the application separates a lightweight persistent store (<span class="rel-code">GameData</span> + <span class="rel-code">GameManager</span>) from five self-contained scene managers that communicate with UI, VFX, and audio through static <span class="rel-code">UnityEvent</span> buses.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 740 374" role="img" aria-label="Buddyz Unity XR system architecture showing persistent GameData and GameManager orchestrating five scenes (0.Intro, 1.Home, 2.Indoor, 3.Outdoor, 4.Ending) over shared Meta XR Interaction SDK, HUD, and local/SMTP data export layers.">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M1 1.5 8.5 5 1 8.5Z" fill="#2A4855"/>
+            </marker>
+          </defs>
+          <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" text-anchor="middle">
+            <!-- Persistent Layer -->
+            <rect x="18" y="16" width="704" height="66" rx="12" fill="#152C25"/>
+            <text x="370" y="38" font-size="12.5" font-weight="600" fill="#F4F8F2">Persistent Cross-Scene Layer (DontDestroyOnLoad)</text>
+            <rect x="34" y="48" width="212" height="24" rx="6" fill="#2A4855"/>
+            <text x="140" y="64" font-size="10.8" font-weight="600" fill="#F4F8F2">GameData · BuddyzInfo &amp; CSV</text>
+            <rect x="260" y="48" width="220" height="24" rx="6" fill="#577367"/>
+            <text x="370" y="64" font-size="10.8" font-weight="600" fill="#F4F8F2">BuddyzGameData · Coin &amp; Love Lv1–3</text>
+            <rect x="494" y="48" width="212" height="24" rx="6" fill="#57293D"/>
+            <text x="600" y="64" font-size="10.8" font-weight="600" fill="#F4F8F2">GameManager · Scene Routing</text>
+
+            <!-- 5 Scene Flow -->
+            <rect x="18" y="114" width="128" height="148" rx="11" fill="#FFFFFF" fill-opacity=".92" stroke="#2A4855" stroke-width="1.25"/>
+            <path d="M29 114.6 H135 Q145.4 114.6 145.4 125 V140 H18.6 V125 Q18.6 114.6 29 114.6 Z" fill="#DFEBDC"/>
+            <text x="82" y="131" font-size="11.5" font-weight="600" fill="#152C25">0. Intro</text>
+            <text x="82" y="158" font-size="10.4" font-weight="600" fill="#060A0E">Onboarding</text>
+            <text x="82" y="174" font-size="9.8" fill="#3D574C">Hangul/EN/Sym IME</text>
+            <text x="82" y="189" font-size="9.8" fill="#3D574C">17 Regions · 10 Breeds</text>
+            <text x="82" y="204" font-size="9.8" fill="#3D574C">ButtonGroupController</text>
+            <text x="82" y="219" font-size="9.8" fill="#3D574C">AdoptionAgreement</text>
+            <text x="82" y="246" font-size="9.4" font-weight="600" fill="#57293D">→ UserData.csv</text>
+
+            <rect x="162" y="114" width="128" height="148" rx="11" fill="#FFFFFF" fill-opacity=".92" stroke="#2A4855" stroke-width="1.25"/>
+            <path d="M173 114.6 H279 Q289.4 114.6 289.4 125 V140 H162.6 V125 Q162.6 114.6 173 114.6 Z" fill="#DFEBDC"/>
+            <text x="226" y="131" font-size="11.5" font-weight="600" fill="#152C25">1. Home</text>
+            <text x="226" y="158" font-size="10.4" font-weight="600" fill="#060A0E">Living Room Hub</text>
+            <text x="226" y="174" font-size="9.8" fill="#3D574C">HomeSceneManager</text>
+            <text x="226" y="189" font-size="9.8" fill="#3D574C">DogInHome (5s pet)</text>
+            <text x="226" y="204" font-size="9.8" fill="#3D574C">RTouch Haptics</text>
+            <text x="226" y="219" font-size="9.8" fill="#3D574C">Async Portal Preload</text>
+            <text x="226" y="246" font-size="9.4" font-weight="600" fill="#2A4855">Bath / Walk Portals</text>
+
+            <rect x="306" y="114" width="128" height="148" rx="11" fill="#FFFFFF" fill-opacity=".92" stroke="#57293D" stroke-width="1.25"/>
+            <path d="M317 114.6 H423 Q433.4 114.6 433.4 125 V140 H306.6 V125 Q306.6 114.6 317 114.6 Z" fill="#57293D" fill-opacity=".16"/>
+            <text x="370" y="131" font-size="11.5" font-weight="600" fill="#231119">2. Indoor</text>
+            <text x="370" y="158" font-size="10.4" font-weight="600" fill="#060A0E">3-Stage Grooming</text>
+            <text x="370" y="174" font-size="9.8" fill="#3D574C">IndoorSceneManager</text>
+            <text x="370" y="189" font-size="9.8" fill="#3D574C">DogInBath Collisions</text>
+            <text x="370" y="204" font-size="9.8" fill="#3D574C">Brush → Shower → Dry</text>
+            <text x="370" y="219" font-size="9.8" fill="#3D574C">Bubble / Wet VFX</text>
+            <text x="370" y="246" font-size="9.4" font-weight="600" fill="#57293D">Baked Lightmaps</text>
+
+            <rect x="450" y="114" width="128" height="148" rx="11" fill="#FFFFFF" fill-opacity=".92" stroke="#57293D" stroke-width="1.25"/>
+            <path d="M461 114.6 H567 Q577.4 114.6 577.4 125 V140 H450.6 V125 Q450.6 114.6 461 114.6 Z" fill="#57293D" fill-opacity=".16"/>
+            <text x="514" y="131" font-size="11.5" font-weight="600" fill="#231119">3. Outdoor</text>
+            <text x="514" y="158" font-size="10.4" font-weight="600" fill="#060A0E">Meadow Walk</text>
+            <text x="514" y="174" font-size="9.8" fill="#3D574C">OutDoorSceneManager</text>
+            <text x="514" y="189" font-size="9.8" fill="#3D574C">Dog NavMesh + Leash</text>
+            <text x="514" y="204" font-size="9.8" fill="#3D574C">Dest1 Water · Dest2 Snack</text>
+            <text x="514" y="219" font-size="9.8" fill="#3D574C">5s Idle Hint Assist</text>
+            <text x="514" y="246" font-size="9.4" font-weight="600" fill="#57293D">5 → 21 FPS Target</text>
+
+            <rect x="594" y="114" width="128" height="148" rx="11" fill="#FFFFFF" fill-opacity=".92" stroke="#2A4855" stroke-width="1.25"/>
+            <path d="M605 114.6 H711 Q721.4 114.6 721.4 125 V140 H594.6 V125 Q594.6 114.6 605 114.6 Z" fill="#9AB3BE" fill-opacity=".35"/>
+            <text x="658" y="131" font-size="11.5" font-weight="600" fill="#060A0E">4. Ending</text>
+            <text x="658" y="158" font-size="10.4" font-weight="600" fill="#060A0E">Adoption Match</text>
+            <text x="658" y="174" font-size="9.8" fill="#3D574C">EndingSceneManager</text>
+            <text x="658" y="189" font-size="9.8" fill="#3D574C">10 Shelter Dog Cards</text>
+            <text x="658" y="204" font-size="9.8" fill="#3D574C">EmailSender (SMTP)</text>
+            <text x="658" y="219" font-size="9.8" fill="#3D574C">Sprite → Base64 HTML</text>
+            <text x="658" y="246" font-size="9.4" font-weight="600" fill="#2A4855">→ UserEmail.csv</text>
+
+            <!-- Shared Infrastructure Layer -->
+            <rect x="18" y="294" width="704" height="64" rx="12" fill="#DFEBDC" fill-opacity=".68" stroke="#577367" stroke-width="1.15"/>
+            <text x="370" y="314" font-size="11.8" font-weight="600" fill="#152C25">Shared VR Runtime &amp; Spatial UI Infrastructure</text>
+            <rect x="34" y="324" width="212" height="24" rx="6" fill="#FFFFFF" stroke="#577367" stroke-width=".9"/>
+            <text x="140" y="340" font-size="10.2" fill="#152C25">Meta XR Interaction SDK Wrappers</text>
+            <rect x="260" y="324" width="220" height="24" rx="6" fill="#FFFFFF" stroke="#577367" stroke-width=".9"/>
+            <text x="370" y="340" font-size="10.2" fill="#152C25">3-Tier Spatial Canvas + InGameGaugeHUD</text>
+            <rect x="494" y="324" width="212" height="24" rx="6" fill="#FFFFFF" stroke="#577367" stroke-width=".9"/>
+            <text x="600" y="340" font-size="10.2" fill="#152C25">URP 14 Forward · Vulkan · Multiview</text>
+          </g>
+
+          <g fill="none" stroke="#2A4855" stroke-width="1.35" marker-end="url(#arrow)">
+            <path d="M146 188 H160"/>
+            <path d="M290 188 H304"/>
+            <path d="M434 188 H448"/>
+            <path d="M578 188 H592"/>
+            <path d="M82 82 V112" stroke-dasharray="3 2.5"/>
+            <path d="M226 82 V112" stroke-dasharray="3 2.5"/>
+            <path d="M370 82 V112" stroke-dasharray="3 2.5"/>
+            <path d="M514 82 V112" stroke-dasharray="3 2.5"/>
+            <path d="M658 82 V112" stroke-dasharray="3 2.5"/>
+          </g>
+        </svg>
+        <figcaption>Buddyz runtime architecture derived directly from the Unity C# codebase. <span class="rel-code">GameData</span> persists across all five build scenes, tracking onboarding metadata and progression (<span class="rel-code">isIndoorCompleted</span> &amp; <span class="rel-code">isOutdoorCompleted</span>) until both care activities unlock <span class="rel-code">4.Ending</span>.</figcaption>
+      </figure>
+
+      <h2>Gameplay &amp; Interaction Systems</h2>
+      <p>Each scene implements distinct VR interaction mechanics tuned for standalone Quest 3 hand/controller ergonomics, pairing physical contact detection with clear spatial progress indicators and haptic feedback.</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label">1.Home.unity</span>
+            <span class="card-label alt">Haptics &amp; Async Load</span>
+          </div>
+          <h4>Living-Room Petting &amp; Portal Preloading</h4>
+          <p><span class="rel-code">DogInHome</span> monitors player proximity (<span class="rel-code">OnTriggerEnter</span>) to expose hand colliders and a world-space radial ring, then requires 5.0 s of sustained hand contact (<span class="rel-code">OnTriggerStay</span>) while pulsing <span class="rel-code">OVRInput.SetControllerVibration(0.5f, 0.5f, RTouch)</span>. Breaking contact resets progress and surfaces a re-engagement cue. When approaching <span class="rel-code">OutdoorPortal</span>, <span class="rel-code">Player</span> preloads the heavy meadow scene via <span class="rel-code">SceneManager.LoadSceneAsync</span> with <span class="rel-code">allowSceneActivation = false</span> while the player confirms entry.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label wine-tint">3.Outdoor.unity</span>
+            <span class="card-label">NavMesh + Leash</span>
+          </div>
+          <h4>Companion NavMesh AI &amp; 3-Waypoint Route</h4>
+          <p><span class="rel-code">Dog</span> combines a <span class="rel-code">NavMeshAgent</span>, a 4-state <span class="rel-code">DogStatus</span> FSM (<span class="rel-code">Idle</span>, <span class="rel-code">Walking</span>, <span class="rel-code">Like</span>, <span class="rel-code">Eating</span>), and a live <span class="rel-code">LineRenderer</span> from bone <span class="rel-code">c_neck.x</span> to <span class="rel-code">RightHandAnchor</span>. Un-leashed, <span class="rel-code">LazeFollowPlayer()</span> raycasts onto terrain 1.5 m ahead; once leashed (<span class="rel-code">OnDogGotCollar</span>), <span class="rel-code">DetectingPlayerControlCollar()</span> compares leash distance against <span class="rel-code">collarControlThreshold</span> to steer ahead of the controller. <span class="rel-code">OutDoorSceneManager</span> maps player distance across <span class="rel-code">Dest1</span> (water) → <span class="rel-code">Dest2</span> (snack) → <span class="rel-code">Dest3</span> (finish) onto a piecewise progress gauge (<span class="rel-code">0.223 → 0.504 → 0.797 → 1.0</span>) and triggers <span class="rel-code">GameAssistantUI</span> after 5 s of input inactivity.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label wine-tint">2.Indoor.unity</span>
+            <span class="card-label alt">3-Stage FSM</span>
+          </div>
+          <h4>Sequential Bathing &amp; Grooming Loop</h4>
+          <p><span class="rel-code">IndoorSceneManager</span> and <span class="rel-code">DogInBath</span> enforce a strict three-tool sequence: Brush (<span class="rel-code">OnCollisionStay</span>) → Shower (<span class="rel-code">OnCollisionStay</span>, transitioning <span class="rel-code">bubbleVFX</span> to <span class="rel-code">wetVFX</span>) → Hair Dryer (<span class="rel-code">OnTriggerStay</span>, clearing <span class="rel-code">wetVFX</span>). Each stage advances its radial gauge at <span class="rel-code">0.2f × Time.deltaTime</span> (~5 s contact), latches completion via <span class="rel-code">_isCompleteActionOccured</span> to avoid duplicate triggers, retires the finished tool, activates the next tool, and updates the 5-node step bar and <span class="rel-code">GameData</span>.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label">0.Intro.unity</span>
+            <span class="card-label alt">Custom VR IME</span>
+          </div>
+          <h4>4-State Hangul Automaton VR Keyboard</h4>
+          <p>Because system overlays disrupted world-space onboarding on Quest, I built a native VR keyboard (<span class="rel-code">BuddyzKeyboard</span>, <span class="rel-code">BuddyzKeyboardControl</span>, <span class="rel-code">BuddyzKeyboardInputHandler</span>) supporting Korean, English, Shift/Caps, and Symbols. <span class="rel-code">ComposeHangul()</span> runs a 4-state automaton (Initial → Choseong → Jungseong → Jongseong) over 19×21×28 jamo arrays to synthesize Unicode Hangul syllables (<span class="rel-code">0xAC00 + cho·588 + jung·28 + jong</span>), including automatic coda-to-onset splitting when a vowel follows a final consonant.</p>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <figure class="stage-card">
+          <a href="assets/01-meadow-walk.png"><img loading="lazy" decoding="async" src="assets/01-meadow-walk.png" alt="Buddyz outdoor lakeside meadow trail with golden coin breadcrumbs and Welsh Corgi companion"></a>
+          <figcaption><strong>Outdoor Meadow &amp; NavMesh Trail</strong>Lakeside path in <span class="rel-code">3.Outdoor.unity</span> with rotating <span class="rel-code">Coin</span> pickups and terrain-grounded <span class="rel-code">Dog</span> pathfinding.</figcaption>
+        </figure>
+        <figure class="stage-card">
+          <a href="assets/02-water-mission.png"><img loading="lazy" decoding="async" src="assets/02-water-mission.png" alt="Outdoor water bowl mission showing world-anchored guide banner, radial fill ring, and Coin/Love HUD"></a>
+          <figcaption><strong>Water-Bowl Checkpoint (<span class="rel-code">Dest1</span>)</strong><span class="rel-code">Bowl</span> hold-to-fill liquid height animation paired with world-fixed guide banner and <span class="rel-code">InGameGaugeUIHandler</span> HUD.</figcaption>
+        </figure>
+        <figure class="stage-card stage-card--bath">
+          <a href="assets/03-indoor-bath.png"><img loading="lazy" decoding="async" src="assets/03-indoor-bath.png" alt="Indoor bathroom grooming scene with controller holding brush, radial foam gauge, step bar, and bubble VFX"></a>
+          <figcaption><strong>Indoor Grooming State Machine</strong>Baked-lightmap bathroom in <span class="rel-code">2.Indoor.unity</span> showing radial foam gauge, world-anchored step bar, and bubble VFX.</figcaption>
+        </figure>
+        <figure class="stage-card">
+          <a href="assets/04-home-petting.png"><img loading="lazy" decoding="async" src="assets/04-home-petting.png" alt="Living room petting interaction with floating heart VFX, radial 5-second gauge, and hand controller"></a>
+          <figcaption><strong>Living-Room Haptic Petting</strong><span class="rel-code">DogInHome</span> 5-second contact loop driving radial fill progress, heart particles, and <span class="rel-code">RTouch</span> vibration.</figcaption>
+        </figure>
+      </div>
+
+      <pre class="snippet">// BuddyzKeyboardInputHandler.cs — 4-state Hangul syllable composition &amp; coda-onset split
+// state: 0 = idle, 1 = choseong, 2 = jungseong, 3 = jongseong
+else if (state == 3) {
+    if (IsJung(c)) {
+        composedText.Append(ComposeSyllable(choChar, jungChar, '\0')); // flush previous CV
+        if (IsCho(jongChar)) choChar = jongChar;                       // carry coda to next onset
+        jungChar = c; state = 2;
+    }
+}
+int syllable = 0xAC00 + (choIndex * 21 * 28) + (jungIndex * 28) + jongIndex;</pre>
+
+      <h2>Spatial UI Architecture &amp; 4-Designer Iteration Workflow</h2>
+      <p>Working as the only programmer alongside four designers required keeping VR UI placement, visual states, and mission flow decoupled enough to absorb weekly UX revisions without rewriting gameplay scripts.</p>
+
+      <div class="card-grid card-grid--three">
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label">Tier 1</span>
+            <span class="card-label alt">World-Fixed</span>
+          </div>
+          <h4>In-Scene Guide Canvases</h4>
+          <p>Onboarding forms, mission prompts, bathroom step progress bars, and scene-completion panels are anchored in world space at comfortable viewing distance. Early prototypes used head-following guides, but playtesting showed they felt overly close and induced fatigue—prompting a full migration to world-fixed positioning and stepped-back camera framing in the bath scene.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label wine-tint">Tier 2</span>
+            <span class="card-label">Object-Anchored</span>
+          </div>
+          <h4>Diegetic Task Rings</h4>
+          <p>Radial interaction gauges (<span class="rel-code">DogInHome</span> petting, <span class="rel-code">Bowl</span> water/snack filling, and <span class="rel-code">IndoorSceneManager</span> brush/shower/dryer progress) sit directly above the interactive 3D mesh so gaze stays on the companion rather than jumping to peripheral corners.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label alt">Tier 3</span>
+            <span class="card-label">Event-Driven</span>
+          </div>
+          <h4>HUD, Fades &amp; Radio Groups</h4>
+          <p><span class="rel-code">InGameGaugeUIHandler</span> synchronizes Coin and Love (Lv1–Lv3) bars and indicator markers in <span class="rel-code">LateUpdate</span>, while <span class="rel-code">OutdoorInGameUIController</span> uses <span class="rel-code">DOTween</span> (<span class="rel-code">CanvasGroup.DOFade</span>) for smooth alpha transitions. <span class="rel-code">BuddyzButton</span> and <span class="rel-code">BuddyzButtonGroupController</span> wrap Meta’s <span class="rel-code">InteractableUnityEventWrapper</span> to drive hover/press sprite states across 17 Korean regions and sub-districts.</p>
+        </div>
+      </div>
+
+      <h2 id="optimization">Standalone Meta Quest 3 Optimization (5 → 21 FPS)</h2>
+      <p>Importing designer-authored stylized meadow foliage (<span class="rel-code">Polyart Dreamscape</span> wind/grass/water shaders), particle VFX, and full-screen outline assets onto standalone Quest 3 initially dropped outdoor frame rates to <strong>~5 FPS</strong> due to mobile tile-based GPU overdraw, stereo draw-call duplication, and extra render passes. Tuning the Android build, XR stereo pipeline, URP quality tier, and baked lighting lifted runtime performance <strong>4.2× to ~21 FPS</strong> on device.</p>
+
+      <div class="table-wrap">
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>Optimization Layer</th>
+              <th>Configured Setting in Repository</th>
+              <th>Mobile VR Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Graphics API &amp; Stereo</td>
+              <td>Android Graphics API forced to <span class="rel-code">Vulkan</span> (<span class="rel-code">m_Automatic: 0</span>); <span class="rel-code">OculusSettings</span> stereo set to <span class="rel-code">Multiview</span> (<span class="rel-code">m_StereoRenderingModeAndroid: 2</span>) with <span class="rel-code">SharedDepthBuffer</span>, <span class="rel-code">OptimizeBufferDiscards</span>, <span class="rel-code">SymmetricProjection</span>, and OpenXR <span class="rel-code">MetaXRFoveationFeature</span></td>
+              <td>Halves CPU draw-call submission across left/right eye views, eliminates unnecessary tile store/load bandwidth, and lowers peripheral fragment shading cost on Quest 3’s Adreno GPU.</td>
+            </tr>
+            <tr>
+              <td>URP Medium Tier (Android)</td>
+              <td><span class="rel-code">Medium_PipelineAsset</span> assigned as Android default (<span class="rel-code">Android:&nbsp;2</span>): Forward renderer, <span class="rel-code">SRP&nbsp;Batcher</span> enabled, <span class="rel-code">HDR&nbsp;=&nbsp;Off</span>, <span class="rel-code">Depth/Opaque&nbsp;Copy&nbsp;=&nbsp;Off</span>, <span class="rel-code">MSAA&nbsp;=&nbsp;1×</span>, <span class="rel-code">RendererFeatures&nbsp;=&nbsp;[]</span></td>
+              <td>Removes full-screen opaque/depth copy resolves and multi-pass blur outline features (<span class="rel-code">Highlighters-Outlines</span>) from the Android frame graph while keeping SRP batching active.</td>
+            </tr>
+            <tr>
+              <td>Shadows, LOD &amp; Skinning</td>
+              <td>1 shadow cascade, <span class="rel-code">1024</span> shadow map, <span class="rel-code">20&nbsp;m</span> shadow distance, <span class="rel-code">skinWeights&nbsp;=&nbsp;2</span>, <span class="rel-code">gpuSkinning&nbsp;=&nbsp;1</span>, <span class="rel-code">lodBias&nbsp;=&nbsp;0.7</span> with cross-fade, <span class="rel-code">Static&nbsp;Batching</span> on, <span class="rel-code">softParticles/softVegetation&nbsp;=&nbsp;Off</span></td>
+              <td>Caps per-vertex bone transforms and shadow-caster draw calls while aggressively stepping down distant meadow geometry.</td>
+            </tr>
+            <tr>
+              <td>Baked GI &amp; Runtime Build</td>
+              <td>Baked directional + lightmap textures (<span class="rel-code">1024</span>, Progressive GPU lightmapper, <span class="rel-code">Shadowmask</span>, realtime GI disabled) for <span class="rel-code">2.Indoor</span>; <span class="rel-code">IL2CPP</span> + <span class="rel-code">ARM64</span> + stripping level 4; async outdoor preloading</td>
+              <td>Replaces real-time indoor lighting evaluations with lightmap lookups, compiles C# to native ARM64 code, and hides outdoor scene load stalls behind portal confirmation UI.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Engineering Retrospective &amp; Next Bottlenecks</h3>
+      <p>Reaching 21 FPS made the foliage-dense outdoor meadow demoable within the 3-month sprint, yet standalone VR comfort targets 72+ FPS. Profiling the shipped C# and asset graph points directly to the remaining bottlenecks for a follow-up pass:</p>
+      <ul class="retro-list">
+        <li><strong>Per-frame scene lookups &amp; log overhead:</strong> <span class="rel-code">Dog.LateUpdate</span> and <span class="rel-code">OutDoorSceneManager.LateUpdate</span> still invoke <span class="rel-code">GameObject.Find</span> / <span class="rel-code">FindGameObjectWithTag</span> and <span class="rel-code">Debug.Log</span> every frame—caching transforms once in <span class="rel-code">Awake()</span> and stripping verbose update logs would remove avoidable main-thread CPU spikes and GC allocations.</li>
+        <li><strong>Foliage overdraw &amp; transparency:</strong> Alpha-tested grass cards and custom tree-wind shaders from desktop-oriented <span class="rel-code">Polyart Dreamscape</span> packs remain the primary GPU fillrate bottleneck; GPU instancing, merged opaque low-poly foliage meshes, and baked occlusion culling are required to reach 72 FPS on Quest 3.</li>
+        <li><strong>Cloud outreach backend:</strong> Moving shelter dog listings and opt-in emails off client-side <span class="rel-code">SmtpClient</span> credentials to serverless endpoints—a direction the team began in the subsequent <span class="rel-code">Buddyz_</span> refactor using Firebase Firestore and Cloud Functions—eliminates embedded mail credentials on device.</li>
+      </ul>
+
+      <h2>Study Telemetry &amp; Shelter Adoption Pipeline</h2>
+      <p>Buddyz connects gameplay outcomes directly to real-world shelter outreach and university UX research. During <span class="rel-code">0.Intro</span>, <span class="rel-code">IntroGameDataInputHandler</span> binds Meta XR button selections into <span class="rel-code">GameData.BuddyzInfo</span> (nickname, gender, age bracket, household size, 17 Korean regions + sub-district, preferred breed, and avatar) and appends rows to <span class="rel-code">Application.persistentDataPath/UserData.csv</span>.</p>
+      <p>Once both indoor bathing and outdoor walking flags complete, <span class="rel-code">EndingSceneManager</span> summarizes earned coins and affinity score (<span class="rel-code">love − 100</span>), matches one of ten Gangneung shelter dogs (<span class="rel-code">DogInfoUI[0..9]</span>), logs email opt-ins to <span class="rel-code">UserEmail.csv</span>, and invokes <span class="rel-code">EmailSender</span>—which extracts the matched <span class="rel-code">Sprite</span> rect into an <span class="rel-code">RGBA32</span> <span class="rel-code">Texture2D</span>, PNG-encodes it to Base64 inside an HTML body, and dispatches it asynchronously via <span class="rel-code">SmtpClient.SendAsync</span> over TLS (port 587).</p>
+
+      <h2>Implementation Summary</h2>
+      <dl class="config-grid">
+        <div>
+          <dt>Target Hardware</dt>
+          <dd>Meta Quest 3 &amp; Quest 2 (Standalone Android 10 / API 29, ARM64, IL2CPP)</dd>
+        </div>
+        <div>
+          <dt>Engine &amp; Render Pipeline</dt>
+          <dd>Unity 2022.3.16f1, URP 14.0.9 Forward, Vulkan, Multiview Stereo, SRP Batcher, Baked GI</dd>
+        </div>
+        <div>
+          <dt>XR &amp; Utility Packages</dt>
+          <dd>Meta XR All-in-One SDK 62.0.0, Meta Interaction SDK, OpenXR 1.9.1 (+ Foveation), Unity AI Navigation 1.1.5, DOTween Pro, TextMesh Pro 3.0.6</dd>
+        </div>
+        <div>
+          <dt>Build Scenes</dt>
+          <dd><span class="rel-code">0.Intro</span>, <span class="rel-code">1.Home</span>, <span class="rel-code">2.Indoor</span>, <span class="rel-code">3.Outdoor</span>, <span class="rel-code">4.Ending</span> (+ <span class="rel-code">Experiment_Intro</span> &amp; <span class="rel-code">cinematic</span> study builds)</dd>
+        </div>
+        <div>
+          <dt>Core Architecture &amp; Gameplay</dt>
+          <dd><span class="rel-code">GameManager</span>, <span class="rel-code">GameData</span>, <span class="rel-code">Player</span>, <span class="rel-code">Dog</span>, <span class="rel-code">HomeSceneManager</span>, <span class="rel-code">DogInHome</span>, <span class="rel-code">IndoorSceneManager</span>, <span class="rel-code">DogInBath</span>, <span class="rel-code">OutDoorSceneManager</span>, <span class="rel-code">Bowl</span>, <span class="rel-code">Coin</span></dd>
+        </div>
+        <div>
+          <dt>VR UI, IME &amp; Outreach</dt>
+          <dd><span class="rel-code">BuddyzKeyboard</span>, <span class="rel-code">BuddyzKeyboardControl</span>, <span class="rel-code">BuddyzKeyboardInputHandler</span>, <span class="rel-code">IntroGameDataInputHandler</span>, <span class="rel-code">BuddyzButton</span>, <span class="rel-code">BuddyzButtonGroupController</span>, <span class="rel-code">InGameGaugeUIHandler</span>, <span class="rel-code">OutdoorInGameUIController</span>, <span class="rel-code">AdoptionAgreement</span>, <span class="rel-code">EndingSceneManager</span>, <span class="rel-code">EmailSender</span></dd>
+        </div>
+      </dl>
+
+      <footer><a href="../../#projects">← Back to Projects</a><a href="#top">Top ↑</a></footer>
+    </article>
+  </main>
+</body>
+</html>

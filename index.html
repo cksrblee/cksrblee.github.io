@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changyu Lee · University of Southern California</title>
+  <meta name="description" content="Changyu (Chan) Lee, a computer science master's student at USC. Research and projects in spatial reasoning, vision-language models, extended reality and LLM systems.">
+  <meta name="theme-color" content="#F4F8F2">
+  <meta property="og:title" content="Changyu Lee">
+  <meta property="og:description" content="Computer science at USC · Spatial AI, vision-language models and XR">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://cksrblee.github.io/assets/images/profile.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222d">
+  <script src="assets/js/main.js?v=20261222" defer></script>
+  <script type="module" src="assets/js/usagi-3d.js?v=20261222"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#about">Skip to content</a>
+  <div class="layout">
+    <nav class="glass nav" aria-label="Sections">
+      <a href="#about" aria-current="location">Introduction</a>
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#blog">Writing</a>
+    </nav>
+    <div class="sidebar">
+      <aside class="profile" aria-label="Profile">
+        <a class="portrait" href="assets/images/profile.jpg" aria-label="Open portrait of Changyu Lee">
+          <img src="assets/images/profile.jpg" width="800" height="975" fetchpriority="high" alt="Changyu Lee at USC">
+        </a>
+        <div class="identity">
+          <h1>Changyu Lee</h1>
+          <p class="alias"><span lang="ko">이찬규</span> &nbsp;·&nbsp; Chan</p>
+          <p class="degree">M.S. in Computer Science (AI)<br>University of Southern California</p>
+          <a href="mailto:clee1806@usc.edu" class="email">clee1806@usc.edu</a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/cksrblee"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg> GitHub</a>
+          <a href="https://www.linkedin.com/in/changyu-lee/"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg> LinkedIn</a>
+        </div>
+      </aside>
+
+      <aside class="usagi-card" aria-label="Interactive 3D Usagi companion">
+        <div class="usagi-stage" role="button" tabindex="0" aria-label="Play a 3D animation with Usagi">
+          <canvas class="usagi-canvas" aria-hidden="true"></canvas>
+          <img class="usagi-fallback" src="projects/usagi-chamchamcham/assets/gameplay-poster.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Usagi 3D character">
+          <span class="usagi-badge" aria-live="polite"></span>
+        </div>
+        <div class="usagi-bar">
+          <a class="usagi-link" href="projects/usagi-chamchamcham/">Usagi <span class="usagi-tag">MR</span></a>
+          <button type="button" class="usagi-credit-btn" aria-label="3D model credit" aria-expanded="false" title="3D model credit">i</button>
+        </div>
+        <div class="usagi-credit" hidden>
+          <div class="usagi-credit-head">
+            <span>3D Model Credit</span>
+            <button type="button" class="usagi-credit-close" aria-label="Close credit">&times;</button>
+          </div>
+          <p>Based on <a href="https://sketchfab.com/3d-models/usagi-chiikawa-4353fc3c1f664784bfd33608c6cff125" target="_blank" rel="noopener noreferrer">Usagi (Chiikawa)</a> by <a href="https://sketchfab.com/zinookeem" target="_blank" rel="noopener noreferrer">znkim</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC-BY 4.0</a>), rigged &amp; animated for <a href="projects/usagi-chamchamcham/">Usagi MR</a>.</p>
+        </div>
+      </aside>
+    </div>
+
+    <main>
+      <section id="about">
+        <h2>Introduction</h2>
+        <p>Hi, I’m Chan. I’m a master’s student at <a href="https://viterbigradadmission.usc.edu/programs/masters/msprograms/computer-science/ms-computer-science-artificial-intelligence/">USC</a> studying how vision-language models recognize places and reason about objects in 3D scenes. At USC’s Integrated Media Systems Center, I worked with Dr. Seonho Kim on visual geolocalization in Los Angeles.</p>
+        <p>Before USC, I built AI writing tools at <a href="https://www.nestyle.ai/">Nestyle</a> and worked on augmented reality interfaces at Konkuk University. I’m interested in how AI can help people make sense of what they see in mixed reality.</p>
+        <div class="fellowship-strip" aria-label="Current fellowships and scholarships">
+          <a class="fellowship-pill" href="#honors">
+            <span class="fellowship-mark"><img src="assets/images/logo-korea-gov.svg" width="32" height="32" alt="Government of the Republic of Korea emblem"></span>
+            <span class="fellowship-text">
+              <span class="fellowship-kicker">National Fellow</span>
+              <strong>Global Korea Scholarship (GKS)</strong>
+              <span class="fellowship-org">Korean Government · Graduate Fellowship</span>
+            </span>
+          </a>
+          <a class="fellowship-pill" href="#honors">
+            <span class="fellowship-mark"><img src="assets/images/logo-usc.png" width="32" height="32" alt="University of Southern California seal"></span>
+            <span class="fellowship-text">
+              <span class="fellowship-kicker">Alumni Scholar</span>
+              <strong>USC Asian Pacific Alumni Association</strong>
+              <span class="fellowship-org">University of Southern California · APAA Scholarship</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section id="domains" aria-labelledby="domains-heading">
+        <div class="section-head-rule">
+          <h2 id="domains-heading">Core Domains</h2>
+        </div>
+        <ul class="interests-list">
+          <li><span class="interest-mark">AI Engineering &amp; LLM Systems</span> — RLFT/RLHF fine-tuning (PyTorch DDP, GRPO, DPO, LoRA), high-throughput LLM serving (vLLM, Ollama), and RAG multi-agent workflows (LangGraph, Chroma; <span class="dm">1M+ tokens, −50% LLM cost</span>).</li>
+          <li><span class="interest-mark">Multimodal &amp; 3D Spatial AI</span> — vision-language grounding &amp; representation probing (OpenCLIP; <span class="dm">IEEE BigData 2026, 39.0% → 78.4%</span>) and egocentric 3D scene understanding (scene-graph verbalization, SituGraph; <span class="dm">+14.04 pts counting</span>).</li>
+          <li><span class="interest-mark">Production Software &amp; Backend</span> — full-stack async pipelines (React, FastAPI; <span class="dm">44 codified rules, 5 min → 90 s</span>), deterministic document processing (PDF parsing; <span class="dm">94× faster, 46.2 s → 0.49 s</span>), and scalable cloud services (Docker, AWS, GCP; <span class="dm">10K+ req/day</span>).</li>
+          <li><span class="interest-mark">XR &amp; Spatial Computing</span> — mixed reality &amp; standalone VR systems (Meta Quest&nbsp;3, Unity, C#, MRUK, depth-raycast plane fitting, OVRSkeleton; <span class="dm">5 → 21 FPS</span>) and context-aware AR interfaces (HoloLens&nbsp;2; <span class="dm">APISAT 2022</span>).</li>
+        </ul>
+      </section>
+
+      <section id="publications">
+        <div class="pub-header">
+          <h2>Publications</h2>
+          <div class="pub-filters" role="group" aria-label="Filter publications by year">
+            <button type="button" class="pub-filter" data-year="all" aria-pressed="true">All</button>
+          </div>
+        </div>
+        <div class="pub-list">
+        <article class="paper paper--with-media" data-year="2026">
+          <a class="paper-media" href="assets/media/bigdata-2026-teaser.mp4" aria-label="Open IEEE BigData 2026 highlights video">
+            <video autoplay loop muted playsinline preload="metadata" data-ambient poster="assets/media/bigdata-2026-poster.jpg" width="720" height="404" aria-label="Highlights from IEEE BigData 2026 presentation: What Does CLIP Learn for Regional Geolocalization?">
+              <source src="assets/media/bigdata-2026-teaser.mp4" type="video/mp4">
+            </video>
+          </a>
+          <div class="paper-info">
+            <p class="rq-pill">Does adapted CLIP geolocalize via scene configuration or appearance cues?</p>
+            <h3><a href="https://arxiv.org/abs/2608.21761">What Does CLIP Learn for Regional Geolocalization? Probing Visual Cues and Scene Configuration After Adaptation</a></h3>
+            <p class="authors"><strong>Changyu Lee</strong>, Yeonsoo Park, Abdullah Alfarrarjeh, Seonho Kim</p>
+            <div class="paper-footer">
+              <p class="venue"><b>IEEE BigData 2026</b></p>
+              <div class="links">
+                <a href="https://arxiv.org/pdf/2608.21761">PDF</a>
+                <a href="https://arxiv.org/abs/2608.21761">arXiv</a>
+                <a href="https://github.com/cksrblee/clip-geolocation">Code</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="paper paper--with-media" data-year="2026">
+          <a class="paper-media" href="assets/media/arxiv-2612-32788-overview.png" aria-label="Open Preprint study overview diagram">
+            <img src="assets/media/arxiv-2612-32788-overview.png" width="1280" height="558" loading="lazy" decoding="async" alt="Study overview of Spatial Context Sensitivity after RLVR in Small Vision-Language Models: context intervention, post-training, and matched diagnostics">
+          </a>
+          <div class="paper-info">
+            <p class="rq-pill">Does RLVR improve spatial accuracy without increasing sensitivity to misleading relations?</p>
+            <h3><a href="https://arxiv.org/abs/2612.32788">Spatial Context Sensitivity after RLVR in Small Vision-Language Models</a></h3>
+            <p class="authors"><strong>Changyu Lee</strong></p>
+            <div class="paper-footer">
+              <p class="venue"><b>Preprint</b></p>
+              <div class="links">
+                <a href="https://arxiv.org/pdf/2612.32788">PDF</a>
+                <a href="https://arxiv.org/abs/2612.32788">arXiv</a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="paper paper--with-media" data-year="2022">
+          <a class="paper-media paper-media--video" href="assets/media/apisat-2022-demo.mp4" aria-label="Open APISAT 2022 HoloLens 2 demo video">
+            <video autoplay loop muted playsinline preload="metadata" data-ambient poster="assets/media/apisat-2022-poster.jpg" width="600" height="338" aria-label="APISAT 2022 HoloLens 2 AR UAV operation interface demo">
+              <source src="assets/media/apisat-2022-demo.mp4" type="video/mp4">
+            </video>
+          </a>
+          <div class="paper-info">
+            <p class="rq-pill">How should an AR HUD adapt to context to support UAV pilot awareness?</p>
+            <h3><a href="https://pcojapan-online.com/uploads/S19-S35_surface-compressed.pdf#page=393">User Interface Design of Augmented Reality Application for UAV Operation — Focusing on Operational Contexts</a></h3>
+            <p class="authors"><strong>Changyu Lee</strong>, Jae Uk Bae, Sangho Kim</p>
+            <div class="paper-footer">
+              <p class="venue"><b>APISAT 2022</b></p>
+              <div class="links"><a href="https://pcojapan-online.com/uploads/S19-S35_surface-compressed.pdf#page=393">PDF</a></div>
+            </div>
+          </div>
+        </article>
+        <article class="paper paper--with-media" data-year="2022">
+          <a class="paper-media" href="assets/media/ksas-2022-architecture.png" aria-label="Open KSAS 2022 system architecture diagram">
+            <img src="assets/media/ksas-2022-architecture.png" width="640" height="360" loading="lazy" decoding="async" alt="System architecture of the KSAS 2022 UAM emergency precision landing system">
+          </a>
+          <div class="paper-info">
+            <p class="rq-pill">How can vision-guided autonomy enable safe emergency UAM landings?</p>
+            <h3>Operator-Friendly Emergency Landing System for Urban Air Mobility Passengers</h3>
+            <p class="authors">Yoon Jeong Hoo, <strong>Changyu Lee</strong>, Sangho Kim</p>
+            <div class="paper-footer">
+              <p class="venue"><b>KSAS 2022</b></p>
+            </div>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2 id="highlights">Selected projects</h2>
+        <!-- The deployed list is generated from projects.json and projects/*/media/. -->
+        <div id="projectList">
+          <div class="project-grid project-grid--cards">
+            <article class="project project--featured">
+              <a class="project-thumb" href="projects/situgraph/"><img loading="lazy" decoding="async" src="projects/situgraph/media/cover.png" alt="SituGraph preview 1"></a>
+              <div class="project-body">
+                <p class="rq-pill">Can egocentric 3D scene graph verbalization strengthen situated reasoning in VLMs?</p>
+                <h3><a href="projects/situgraph/">SituGraph</a></h3>
+                <p>Egocentric scene graph verbalization for situated 3D QA on MSQA, lifting counting by +14.04 points over the MSR3D reference with zone-clustered augmentation.</p>
+                <div class="project-stack" aria-label="Tech stack"><span>PyTorch</span><span>LoRA</span><span>3D Scene Graph</span></div>
+                <div class="links"><a href="projects/situgraph/">Project page</a><a href="https://github.com/cksrblee/SituGraph">Code</a></div>
+              </div>
+            </article>
+            <article class="project project--featured project--motion">
+              <a class="project-thumb project-thumb--motion" href="projects/usagi-chamchamcham/"><img decoding="async" src="projects/usagi-chamchamcham/media/cover.gif" alt="Usagi Cham-Cham-Cham Mixed Reality gameplay showing desk surface recognition, Usagi leaping onto the real desk, CHAM attack, and cyan hand-tracking skeleton pointing"></a>
+              <div class="project-body">
+                <div class="project-meta"><span class="project-year">2026</span><span class="project-tag">Mixed Reality</span><span class="project-tag">Meta Quest 3</span></div>
+                <p class="rq-pill">How can live plane scanning, spatial understanding, and hand tracking drive embodied MR play?</p>
+                <h3><a href="projects/usagi-chamchamcham/">Usagi Cham-Cham-Cham (MR)</a></h3>
+                <p>Passthrough MR game on Meta Quest 3 combining live depth-raycast &amp; MRUK desk plane recognition (Usagi leaping onto the physical desk), OVRSkeleton hand-tracking pointing, head-turn dodging, and ~10 ms local voice beat detection.</p>
+                <div class="project-stack" aria-label="Tech stack"><span>Unity</span><span>C#</span><span>Meta XR SDK</span><span>Spatial Recognition</span><span>Hand Tracking</span></div>
+                <div class="links"><a href="projects/usagi-chamchamcham/">Project page</a></div>
+              </div>
+            </article>
+            <article class="project project--featured project--motion">
+              <a class="project-thumb project-thumb--motion" href="projects/buddyz/"><video autoplay loop muted playsinline preload="metadata" data-ambient poster="projects/buddyz/media/cover.png" aria-label="Buddyz - Sejong Univ. Project preview"><source src="projects/buddyz/media/cover.mp4" type="video/mp4"></video><span class="project-thumb-badge" aria-hidden="true">Watch demo</span></a>
+              <div class="project-body">
+                <div class="project-meta"><span class="project-tag">VR Project</span><span class="project-tag">Sejong University</span></div>
+                <p class="rq-pill">How can we optimize real-time VR performance on standalone headsets?</p>
+                <h3><a href="projects/buddyz/">Buddyz - Sejong Univ. Project</a></h3>
+                <p>Independently developed a whole VR app and optimized a high-performance VR application (5 FPS → 21 FPS) for Meta Quest 3, in collaboration with Sejong University&#x27;s Graduate School of Metaverse as part of an industry-academic project.</p>
+                <div class="project-stack" aria-label="Tech stack"><span>Unity</span><span>C#</span><span>Meta Interaction SDK</span></div>
+                <details class="media-more"><summary>More media</summary>
+                  <a class="project-image" href="projects/buddyz/media/02-detail.png"><img loading="lazy" decoding="async" src="projects/buddyz/media/02-detail.png" alt="Buddyz - Sejong Univ. Project preview 2"></a>
+                </details>
+                <div class="links"><a href="projects/buddyz/">Project page</a><a href="https://youtu.be/bd4PqdOd_x8">Video</a></div>
+              </div>
+            </article>
+            <article class="project project--featured">
+              <a class="project-thumb" href="https://github.com/cksrblee/Aeroloop"><img loading="lazy" decoding="async" src="projects/aeroloop/media/cover.png" alt="AeroLoop preview 1"></a>
+              <div class="project-body">
+                <div class="project-meta"><span class="project-year">2026</span><span class="project-tag">DOCH Inc</span><span class="project-tag">Aerospace</span></div>
+                <p class="rq-pill">Can multi-agent workflows translate aircraft requirements into verified 3D concepts?</p>
+                <h3><a href="https://github.com/cksrblee/Aeroloop">AeroLoop</a></h3>
+                <p>A multi-agent workflow that turns aircraft design requirements into 3D concepts and checks them in simulation.</p>
+                <div class="project-stack" aria-label="Tech stack"><span>Python</span><span>LangGraph</span><span>OpenVSP</span></div>
+                <div class="links"><a href="https://github.com/cksrblee/Aeroloop">Code</a></div>
+              </div>
+            </article>
+            <article class="project project--standard project--motion">
+              <a class="project-thumb project-thumb--motion" href="projects/bid-am/"><video autoplay loop muted playsinline preload="metadata" data-ambient poster="projects/bid-am/media/cover.png" aria-label="BID:AM (BID ART METAVERSE) preview"><source src="projects/bid-am/media/cover.mp4" type="video/mp4"></video><span class="project-thumb-badge" aria-hidden="true">Watch demo</span></a>
+              <div class="project-body">
+                <div class="project-meta"><span class="project-year">2023</span><span class="project-award">Excellence Award</span><span class="project-tag">2023 Metaverse Developer Contest</span></div>
+                <p class="rq-pill">What spatial social value makes a 3D metaverse compelling beyond games?</p>
+                <h3><a href="projects/bid-am/">BID:AM (BID ART METAVERSE)</a></h3>
+                <p>Mobile 3D NFT art auction and social gallery metaverse combining Photon PUN 2 multiplayer rooms &amp; buffered RPC exhibition, a Flask/SQLite real-time bidding server, and Ethereum Sepolia smart-contract settlement via MetaMask.</p>
+                <div class="project-stack" aria-label="Tech stack"><span>Unity</span><span>Photon</span><span>Flask</span></div>
+                <details class="media-more"><summary>More media</summary>
+                  <a class="project-image" href="projects/bid-am/media/02-overview.png"><img loading="lazy" decoding="async" src="projects/bid-am/media/02-overview.png" alt="BID:AM (BID ART METAVERSE) preview 2"></a>
+                </details>
+                <div class="links"><a href="projects/bid-am/">Project page</a><a href="https://youtu.be/fEXNxyNv41E?si=olHofOv2OkFoVxgX">Video</a></div>
+              </div>
+            </article>
+            <article class="project project--standard project--motion">
+              <a class="project-thumb project-thumb--motion" href="https://youtu.be/YCWYChzLZZU?si=VQ17Vd98swynrG2s"><video autoplay loop muted playsinline preload="metadata" data-ambient poster="projects/pav-competition-2022/media/cover.png" aria-label="2022 International PAV Competition preview"><source src="projects/pav-competition-2022/media/cover.mp4" type="video/mp4"></video><span class="project-thumb-badge" aria-hidden="true">Watch demo</span></a>
+              <div class="project-body">
+                <div class="project-meta"><span class="project-award">Grand Prize</span></div>
+                <p class="rq-pill">How can onboard vision guide autonomous precision landing for VTOL drones?</p>
+                <h3><a href="https://youtu.be/YCWYChzLZZU?si=VQ17Vd98swynrG2s">2022 International PAV Competition</a></h3>
+                <p>Changyu Lee : Computer Vision Team; Autonomous Landing Mission</p>
+                <div class="project-stack" aria-label="Tech stack"><span>Python</span><span>OpenCV</span><span>MAVLink</span></div>
+                <details class="media-more"><summary>More media</summary>
+                  <a class="project-image" href="projects/pav-competition-2022/media/02-photo.png"><img loading="lazy" decoding="async" src="projects/pav-competition-2022/media/02-photo.png" alt="2022 International PAV Competition preview 2"></a>
+                  <a class="project-image" href="projects/pav-competition-2022/media/03-overview.png"><img loading="lazy" decoding="async" src="projects/pav-competition-2022/media/03-overview.png" alt="2022 International PAV Competition preview 3"></a>
+                </details>
+                <div class="links"><a href="https://youtu.be/YCWYChzLZZU?si=VQ17Vd98swynrG2s">Video</a><a href="https://mobile.newsis.com/view.html?ar_id=NISX20221023_0002057775#_PA">Article</a></div>
+              </div>
+            </article>
+            <article class="project project--standard">
+              <a class="project-thumb" href="https://www.businesskorea.co.kr/news/articleView.html?idxno=206611"><img loading="lazy" decoding="async" src="projects/novel-autogen/media/cover.png" alt="Novel AutoGen: A Memory-Augmented Multi-LLM Agent for Long-Form Web Novel Generation preview 1"></a>
+              <div class="project-body">
+                <div class="project-meta"><span class="project-year">2023</span><span class="project-tag">Nestyle Intelligence</span></div>
+                <p class="rq-pill">How can memory-augmented multi-agents keep million-token stories coherent?</p>
+                <h3><a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=206611">Novel AutoGen: A Memory-Augmented Multi-LLM Agent for Long-Form Web Novel Generation</a></h3>
+                <p>The Novel Autogen project is a project to develop an AI co-writing agent that combines LLMs, RAG technology, and a custom agent memory system that mimics human cognitive processes to support human writers in planning, scene design, and writing for long-form web novels.</p>
+                <div class="project-stack" aria-label="Tech stack"><span>LangChain</span><span>ChromaDB</span><span>FastAPI</span></div>
+                <details class="media-more"><summary>More media</summary>
+                  <a class="project-image" href="projects/novel-autogen/media/02-architecture.png"><img loading="lazy" decoding="async" src="projects/novel-autogen/media/02-architecture.png" alt="Novel AutoGen: A Memory-Augmented Multi-LLM Agent for Long-Form Web Novel Generation preview 2"></a>
+                </details>
+                <div class="links"><a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=206611">Article</a></div>
+              </div>
+            </article>
+            <article class="project project--compact">
+              <div class="project-body">
+                <div class="project-meta"><span class="project-year">2026</span><span class="project-tag">DnB Partners</span></div>
+                <h3><a href="https://report.dnbpartners.co.kr/landing" title="DNB AI Management Strategy &amp; 10 Issue-Solving Platform">DNB AI Management Strategy</a></h3>
+                <p>AI advisory platform turning SME data into 10 issue solutions and strategy reports.</p>
+                <div class="project-stack" aria-label="Tech stack"><span>Python</span><span>FastAPI</span><span>LLM Workflow</span></div>
+              </div>
+            </article>
+            <article class="project project--compact">
+              <div class="project-body">
+                <div class="project-meta"><span class="project-tag">Nestyle Intelligence</span></div>
+                <h3><a href="https://www.bookaroon.com/">Bookaroon</a></h3>
+                <p>AI publishing platform powering end-to-end e-book and video-book creation with LLMs.</p>
+                <div class="project-stack" aria-label="Tech stack"><span>PyTorch</span><span>LangChain</span><span>FastAPI</span></div>
+              </div>
+            </article>
+            <article class="project project--compact">
+              <div class="project-body">
+                <div class="project-meta"><span class="project-year">2023</span><span class="project-tag">SKT &amp; OPENAI Prompt-er Day 2023</span></div>
+                <h3><a href="projects/auto-patent/media/cover.jpg">Auto-Patent</a></h3>
+                <p>LLM + RAG agent using KIPRIS patent data to draft patent specs and filing reports.</p>
+                <div class="project-stack" aria-label="Tech stack"><span>OpenAI API</span><span>RAG</span><span>KIPRIS API</span></div>
+              </div>
+            </article>
+            <article class="project project--compact">
+              <div class="project-body">
+                <div class="project-meta"><span class="project-year">2021</span><span class="project-award">2nd Prize by President of Konkuk University</span><span class="project-tag">KU Medical Hackathon</span></div>
+                <h3><a href="projects/patient-medication-guidance/media/cover.png">Patient Medication Guidance Application</a></h3>
+                <p>Android guide app flagging food–drug interactions via food search or barcode scan.</p>
+                <div class="project-stack" aria-label="Tech stack"><span>Android</span><span>Java</span><span>Public Data API</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <!-- end projects -->
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+        <ul class="history">
+          <li>
+            <div>
+              <h3>D&amp;B Partners</h3>
+              <p class="history-role">Software Engineering Intern · Seoul, Korea</p>
+              <p class="history-desc">Built the React UI, FastAPI backend, and async pipeline for AI strategy reporting (44 codified rules, 5 min → 90 s), and replaced OCR with deterministic embedded-text PDF parsing (46.2 s → 0.49 s).</p>
+            </div>
+            <span>May – Aug 2026</span>
+          </li>
+          <li>
+            <div>
+              <h3>USC Integrated Media Systems Center (IMSC)</h3>
+              <p class="history-role">Graduate Student Researcher · Los Angeles, CA</p>
+              <p class="history-desc">Curated 9,085 LA Street View images across 8 regions, LoRA fine-tuned OpenCLIP ViT-L/14 (39.0% → 78.4% top-1 accuracy), and designed cue-masking ablations probing scene layout vs. visual cues.</p>
+            </div>
+            <span>Sep 2025 – Apr 2026</span>
+          </li>
+          <li>
+            <div>
+              <h3>Nestyle Intelligence</h3>
+              <p class="history-role">AI Engineer · Seoul, Korea</p>
+              <p class="history-desc">Built 10K+ req/day FastAPI LLM APIs, fine-tuned open-weight LLMs with GRPO/DPO via PyTorch DDP and vLLM/Ollama serving, and architected Chroma RAG + LangGraph revision workflows (in collaboration with KAIST DAVIAN Lab).</p>
+            </div>
+            <span>Jul 2023 – Aug 2025</span>
+          </li>
+          <li>
+            <div>
+              <h3>Sejong University</h3>
+              <p class="history-role">Visiting Researcher · Virtual Reality</p>
+              <p class="history-desc">Independently developed a standalone Meta Quest 3 VR application in Unity/C# and Meta Interaction SDK, optimizing runtime performance from 5 to 21 FPS.</p>
+            </div>
+            <span>Dec 2023 – May 2024</span>
+          </li>
+          <li>
+            <div>
+              <h3>Morphing I</h3>
+              <p class="history-role">Research Intern · Robotics &amp; Virtual Environments</p>
+              <p class="history-desc">Authored a ~1B KRW national SOC research proposal deploying pipeline-inspection robots to collect low-visibility field data and build AI training datasets.</p>
+            </div>
+            <span>Jan – May 2023</span>
+          </li>
+          <li>
+            <div>
+              <h3>Konkuk University · AAIC Lab</h3>
+              <p class="history-role">Undergraduate Research Assistant · Computer Vision &amp; AR</p>
+              <p class="history-desc">Designed context-aware HoloLens 2 AR interfaces for UAV operators (APISAT 2022) and developed onboard computer vision for autonomous VTOL precision landing (Int’l PAV Grand Prize).</p>
+            </div>
+            <span>Sep 2021 – Jan 2023</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="blog">
+        <h2>Writing</h2>
+        <div id="blogPostList">
+          <a class="blog-post-row" href="post.html?slug=2026-11-12-embodied-ai-extended-reality-sop"><span>Embodied AI-Based Extended Reality Research — Why I Came to USC</span><time datetime="2026-11-12">Nov 2026</time></a>
+        </div>
+        <!-- end writing -->
+      </section>
+
+      <div class="extra">
+        <details id="education">
+          <summary>Education</summary>
+          <ul class="history">
+            <li><div><h3>University of Southern California</h3><p>M.S. in Computer Science (Artificial Intelligence)</p></div><span>Aug 2025 – Present</span></li>
+            <li><div><h3>Konkuk University</h3><p>B.S. in Smart ICT Convergence and Smart Vehicle Engineering</p></div><span>Mar 2018 – Feb 2024</span></li>
+          </ul>
+        </details>
+        <details id="honors" open>
+          <summary>Honors &amp; awards</summary>
+          <div class="honors-grid">
+            <a class="honor-card" href="assets/images/honor-5.png" aria-label="View certificate: 2023 Metaverse Developer Competition Excellence Award">
+              <div class="honor-photo">
+                <img src="assets/images/honor-5.png" width="710" height="929" decoding="async" alt="Excellence Award certificate for 2023 Metaverse Developer Competition (BID:AM)">
+                <span class="honor-zoom" aria-hidden="true">View</span>
+              </div>
+              <div class="honor-caption">
+                <div class="honor-meta"><span class="project-year">2023</span><span class="project-award">Excellence Award</span></div>
+                <span class="honor-title">Metaverse Developer Competition</span>
+                <span class="honor-org">Korea Metaverse Industry Association</span>
+              </div>
+            </a>
+            <a class="honor-card" href="assets/images/honor-4.png" aria-label="View certificate: 2022 International PAV Technology Competition Grand Prize">
+              <div class="honor-photo">
+                <img src="assets/images/honor-4.png" width="706" height="985" decoding="async" alt="Grand Prize certificate for 2022 International PAV Technology Competition">
+                <span class="honor-zoom" aria-hidden="true">View</span>
+              </div>
+              <div class="honor-caption">
+                <div class="honor-meta"><span class="project-year">2022</span><span class="project-award">Grand Prize</span></div>
+                <span class="honor-title">International PAV Technology Competition</span>
+                <span class="honor-org">Governor of Gyeongsangnam-do</span>
+              </div>
+            </a>
+            <a class="honor-card" href="assets/images/honor-1.jpg" aria-label="View certificate: U.S. Army Achievement Medal">
+              <div class="honor-photo">
+                <img src="assets/images/honor-1.jpg" width="1400" height="1118" decoding="async" alt="U.S. Army Achievement Medal certificate awarded by Eighth Army">
+                <span class="honor-zoom" aria-hidden="true">View</span>
+              </div>
+              <div class="honor-caption">
+                <div class="honor-meta"><span class="project-year">2020</span><span class="project-award">Medal</span></div>
+                <span class="honor-title">U.S. Army Achievement Medal</span>
+                <span class="honor-org">Department of the Army · Eighth Army</span>
+              </div>
+            </a>
+            <a class="honor-card" href="assets/images/honor-2.jpg" aria-label="View certificate: U.S. Army Certificate of Achievement">
+              <div class="honor-photo">
+                <img src="assets/images/honor-2.jpg" width="1400" height="1122" decoding="async" alt="Certificate of Achievement awarded by USAG Humphreys">
+                <span class="honor-zoom" aria-hidden="true">View</span>
+              </div>
+              <div class="honor-caption">
+                <div class="honor-meta"><span class="project-year">2020</span><span class="project-tag">Certificate</span></div>
+                <span class="honor-title">Certificate of Achievement</span>
+                <span class="honor-org">Department of the Army · USAG Humphreys</span>
+              </div>
+            </a>
+            <a class="honor-card" href="assets/images/honor-3-scholarship.jpg" aria-label="View certificate: Konkuk University Global Leader Scholarship">
+              <div class="honor-photo">
+                <img src="assets/images/honor-3-scholarship.jpg" width="1700" height="1488" decoding="async" alt="Konkuk University Global Leader Scholarship certificate">
+                <span class="honor-zoom" aria-hidden="true">View</span>
+              </div>
+              <div class="honor-caption">
+                <div class="honor-meta"><span class="project-year">2018</span><span class="project-tag">Scholarship</span></div>
+                <span class="honor-title">Global Leader Scholarship</span>
+                <span class="honor-org">Konkuk University</span>
+              </div>
+            </a>
+            <div class="honor-card honor-card--list">
+              <span class="honor-list-kicker">Fellowships &amp; Scholarships</span>
+              <ul class="honor-fellowships">
+                <li><strong>Global Korea Scholarship (GKS) Fellow</strong><span>Korean Government · Graduate Fellowship</span></li>
+                <li><strong>USC Asian Pacific Alumni Association Scholarship</strong><span>University of Southern California</span></li>
+                <li><strong>KU Super Rookie Fellowship</strong><span>Konkuk University</span></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+        <details id="press">
+          <summary>Press &amp; news</summary>
+          <ul class="plain">
+            <li><a href="https://m.blog.naver.com/dreamkonkuk/223986310248">Interview on XR and the Global Korea Scholarship</a> · Konkuk University</li>
+            <li><a href="https://www.yna.co.kr/view/AKR20230925020100017">Prompt-er Day Seoul</a> · Yonhap News</li>
+            <li><a href="https://www.joongang.co.kr/article/25142214#home">The Super Rookie program</a> · JoongAng Ilbo</li>
+            <li><a href="https://news.koreadaily.com/2022/07/25/society/community/20220725194041499.html">Korean American Software Hackathon</a> · Korea Daily</li>
+            <li><a href="https://www.newsis.com/view/?id=NISX20221023_0002057775">International PAV Technology Competition</a> · Newsis</li>
+            <li><a href="https://www.kgnews.co.kr/news/article.html?no=728181">Metaverse Academy Hackathon</a> · Gyeonggi Ilbo</li>
+            <li><a href="https://kumedia.konkuk.ac.kr/news/articleView.html?idxno=11655">KU Medical Hackathon</a> · Konkuk University</li>
+          </ul>
+        </details>
+      </div>
+      <footer>© Changyu Lee <a href="#top">Back to top ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Upload public project images (JPG, PNG, WebP, GIF or AVIF) and videos (MP4 or WebM) here. Commit to main to update Selected projects. The first image becomes the video poster. Use the names cover.jpg and demo.mp4 to give those files priority. All files in this repository are public.

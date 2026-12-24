@@ -1,0 +1,39 @@
+name: Sync from Notion
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "notion-sync"
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sync projects and writing from Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PROJECTS_DB_ID: ${{ vars.NOTION_PROJECTS_DB_ID }}
+          NOTION_WRITING_DB_ID: ${{ vars.NOTION_WRITING_DB_ID }}
+        run: python3 -B scripts/sync_notion.py --allow-missing-token
+
+      - name: Commit and push synced changes
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes from Notion."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Sync portfolio and writing from Notion"
+          git push

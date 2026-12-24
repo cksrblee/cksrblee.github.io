@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SituGraph · Changyu Lee</title>
+  <meta name="description" content="SituGraph: egocentric scene graph verbalization for multi-modal situated 3D scene reasoning on MSQA.">
+  <meta name="theme-color" content="#F4F8F2">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261218">
+  <style>
+    .lead {font-size: 18px; line-height: 1.48; color: var(--forest)}
+    .reading .byline {line-height: 1.65; margin-bottom: 10px}
+    .reading .byline strong {font-weight: 600; color: var(--night)}
+    .role-note {font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px}
+    .role-note strong {color: var(--forest); font-weight: 600}
+    .reading h3 {margin: 24px 0 8px; font-size: 17px; color: var(--forest)}
+    .reading sub, .reading sup {font-size: .72em; line-height: 0}
+    .reading sub {vertical-align: -.2em}
+    .reading sup {vertical-align: .36em}
+    .callout {
+      margin: 22px 0; padding: 14px 18px; border-radius: 0 12px 12px 0;
+      border-left: 3px solid var(--wine-soft);
+      background: linear-gradient(120deg, rgb(223 235 220 / 62%), rgb(255 255 255 / 72%));
+      color: var(--forest); font-size: 15px; line-height: 1.62;
+    }
+    .callout strong {color: var(--wine)}
+    .scene, .diagram {padding: 20px; border-radius: 19px; margin: 26px 0}
+    .scene svg {display: block; width: 100%; max-width: 480px; margin: auto}
+    .scene text {text-anchor: middle; font: 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill: var(--forest)}
+    .scene .observer-label {font-size: 13.5px; font-weight: 600; fill: var(--wine)}
+    .scene figcaption, .diagram figcaption {font-size: 13.5px; line-height: 1.55; color: var(--muted); margin-top: 14px}
+    .controls:not([hidden]) {display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 14px; color: var(--forest); margin-top: 6px}
+    .scene input {min-width: 0; width: 55%; accent-color: var(--wine-soft)}
+    .scene output {min-width: 4ch; color: var(--forest); font-weight: 600; font-variant-numeric: tabular-nums}
+    .answer {text-align: center; color: var(--night); font-weight: 500; margin-top: 10px}
+    .scene rect {fill: rgb(255 255 255 / 88%); stroke: var(--sage); stroke-width: 1.3}
+    .scene .front rect {fill: var(--forest); stroke: var(--forest)}
+    .scene .front text {font-weight: 600; fill: var(--paper)}
+    .diagram svg {display: block; width: 100%; height: auto}
+    .card-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 4px}
+    .card {
+      padding: 14px 16px; border-radius: 13px;
+      background: rgb(255 255 255 / 68%); border: 1px solid rgb(21 44 37 / 13%);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 85%);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .card.is-best {
+      background: linear-gradient(145deg, rgb(255 255 255 / 82%), rgb(223 235 220 / 68%));
+      border-color: rgb(87 41 61 / 34%);
+    }
+    .card-tags {display: flex; flex-wrap: wrap; align-items: center; gap: 6px}
+    .card-label {
+      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .02em;
+      padding: 1px 7px; border-radius: 5px;
+      background: var(--cream); color: var(--forest); border: 1px solid rgb(21 44 37 / 14%);
+    }
+    .card-label.alt {background: rgb(154 179 190 / 34%); color: var(--night); border-color: rgb(42 72 85 / 20%)}
+    .card-label.wine {background: var(--wine-soft); color: var(--paper); border-color: var(--wine-soft)}
+    .card-label.wine-tint {background: rgb(87 41 61 / 12%); color: var(--wine); border-color: rgb(87 41 61 / 20%)}
+    .card h4 {margin: 0; font-size: 15px; font-weight: 600; color: var(--night)}
+    .card p {margin: 0; font-size: 13.8px; line-height: 1.54; color: var(--text)}
+    .snippet {
+      margin: 4px 0 0; padding: 8px 10px; border-radius: 8px;
+      background: rgb(21 44 37 / 5%); border: 1px solid rgb(21 44 37 / 10%);
+      font: 11.8px/1.48 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--forest); white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .stats {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 20px}
+    .stat {
+      padding: 16px 18px; border-radius: 14px;
+      background: linear-gradient(140deg, rgb(255 255 255 / 78%), rgb(223 235 220 / 56%));
+      border: 1px solid rgb(21 44 37 / 14%);
+    }
+    .stat-num {font-family: var(--serif); font-size: 30px; line-height: 1.12; color: var(--forest); font-variant-numeric: lining-nums tabular-nums}
+    .stat-num.accent {color: var(--wine-soft)}
+    .stat-title {font-size: 13.5px; font-weight: 600; color: var(--night); margin-top: 6px}
+    .stat-sub {font-size: 12.8px; line-height: 1.45; color: var(--muted); margin-top: 2px}
+    .formula {font-family: var(--serif); font-style: italic; font-size: 1.02em; padding: 0 1px; color: var(--night)}
+    .formula .rm {font-style: normal}
+    .rel-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82em; padding: 1px 5px; border-radius: 4px;
+      background: rgb(21 44 37 / 7%); color: var(--forest); white-space: nowrap;
+    }
+    .table-wrap {overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 18px 0 8px; border-radius: 13px; border: 1px solid rgb(21 44 37 / 14%); background: rgb(255 255 255 / 70%)}
+    .results-table {width: 100%; border-collapse: collapse; font-size: 13.8px; min-width: 560px; overflow-wrap: normal; word-break: normal}
+    .results-table th, .results-table td {padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums}
+    .results-table th {font-weight: 600; font-size: 12.5px; color: var(--forest); background: rgb(223 235 220 / 56%)}
+    .results-table :is(th, td):nth-child(1) {text-align: center; width: 48px}
+    .results-table :is(th, td):nth-child(2) {text-align: left}
+    .results-table :is(th, td):nth-child(3) {text-align: left; color: var(--muted)}
+    .results-table tr:last-child td {border-bottom: 0}
+    .results-table tr.group-split td {border-top: 2px solid rgb(21 44 37 / 20%)}
+    .results-table tr.top-row td {background: rgb(223 235 220 / 68%)}
+    .results-table tr.ref-row td {background: rgb(154 179 190 / 16%); color: var(--muted); font-size: 13px}
+    .results-table .model-id {font-weight: 600; color: var(--night)}
+    .results-table .best-val {font-weight: 700; color: var(--wine-soft)}
+    .gpt-cell {display: inline-flex; align-items: center; justify-content: flex-end; gap: 9px}
+    .bar-track {width: 72px; height: 7px; border-radius: 99px; background: rgb(21 44 37 / 10%); overflow: hidden; display: inline-block}
+    .bar-fill {display: block; height: 100%; border-radius: 99px; background: var(--sage)}
+    .bar-fill.top {background: var(--wine-soft)}
+    .bar-fill.rep {background: var(--ice)}
+    .bar-fill.ref {background: rgb(42 72 85 / 38%)}
+    .table-caption {font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 0 18px}
+    .config-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px;
+      margin: 14px 0; padding: 15px 18px; border-radius: 13px;
+      background: rgb(255 255 255 / 62%); border: 1px solid rgb(21 44 37 / 13%);
+    }
+    .config-grid dt {font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--muted); text-transform: uppercase}
+    .config-grid dd {margin: 2px 0 0; font-size: 13.8px; color: var(--text); line-height: 1.48}
+    .case-q {font-style: italic; color: var(--forest); font-size: 13.5px; line-height: 1.5}
+    .case-pair {display: grid; gap: 4px; margin-top: 2px; font-size: 13.3px; line-height: 1.45}
+    .case-gold strong {color: var(--forest)}
+    .case-pred strong {color: var(--wine-soft)}
+    .next-list {padding-left: 19px; margin: 10px 0; font-size: 15px}
+    .next-list li + li {margin-top: 6px}
+    .fold {border-top: 1px solid var(--rule); margin-top: 28px}
+    .fold + .fold {border-top: 0; margin-top: 0}
+    .fold summary {font-size: 19px; padding: 16px 0}
+    .fold pre {
+      margin: 0; padding: 13px 15px; border-radius: 10px;
+      background: rgb(255 255 255 / 76%); border: 1px solid var(--rule);
+      font: 12.2px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--night); overflow-x: auto; white-space: pre;
+    }
+    .fold ol {padding-left: 20px; margin: 0; font-size: 13.5px; line-height: 1.58; color: var(--muted)}
+    .fold li + li {margin-top: 7px}
+    .fold em {color: var(--text)}
+    @media (max-width: 600px) {
+      .card-grid, .stats, .config-grid {grid-template-columns: 1fr}
+      .scene, .diagram {padding: 13px}
+      .scene text {font-size: 17px}
+      .bar-track {width: 48px}
+    }
+  </style>
+  <script src="scene.js" defer></script>
+</head>
+<body>
+  <main class="reading">
+    <nav class="subnav" aria-label="Home"><a href="../../#projects">← Projects</a><a href="../../">Changyu Lee</a></nav>
+    <article>
+      <header>
+        <h1>SituGraph</h1>
+        <p class="lead">Egocentric Scene Graph Verbalization for Multi-Modal Situated 3D Scene Reasoning</p>
+        <p class="byline"><strong>Changyu Lee</strong>, Hyeonmin Yang, Sungmin Kang, Shengxin Gao, Vrundan Sojitra<br>University of Southern California · CSCI 544 · Spring 2026</p>
+        <p class="role-note"><strong>Role:</strong> Led project direction, experiment design, training workflow, result analysis, and the majority of the report writing.</p>
+        <div class="links"><a href="https://github.com/cksrblee/SituGraph">Code</a><a href="https://github.com/cksrblee/SituGraph/blob/main/README.md">Results</a></div>
+      </header>
+
+      <h2>What’s in front of me?</h2>
+      <p>The answer changes when you turn around, even if nothing in the room moves. Situated 3D QA benchmarks like <strong>MSQA</strong> (Linghu et al., 2024) require an embodied agent to combine object identity, geometry, and egocentric orientation to answer questions about counting, existence, attributes, navigation, and spatial relations. Yet pipelines such as MSR3D project dense PointNet++ embeddings into a text-pretrained Vicuna-7B backbone and expect the model to recover object-centric, egocentric structure implicitly—a <strong>representation mismatch</strong>.</p>
+      <p>SituGraph converts the 3D scene into an egocentric scene graph anchored to the agent pose (<span class="formula"><span class="rm"><b>p</b></span>, θ</span>), verbalizes it into structured natural language using one of four templates, and injects that text into Vicuna-7B. The verbalization stage is training-free, modular, and interpretable.</p>
+
+      <blockquote class="callout">
+        <strong>Main finding:</strong> Across eight completed runs on MSQA, all four <strong>augment</strong> models occupy ranks 1–4, averaging <strong>52.03%</strong> GPT score versus <strong>46.83%</strong> for image-pathway replacement (<strong>+5.20 pts</strong>). Textual verbalization works best as a complementary interface—not a substitute—for the visual/geometric pathway.
+      </blockquote>
+
+      <figure class="scene glass">
+        <svg viewBox="0 0 440 401" role="img" aria-label="Top view of a chair, table, lamp, sofa and bookshelf around an observer. The shaded sector marks the observer’s forward direction.">
+          <defs><pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#577367" stroke-opacity=".22"/></pattern></defs>
+          <path d="M0 0H440V307H0Z" fill="url(#grid)"/>
+          <g transform="translate(220 207)">
+            <g id="direction" transform="rotate(0)">
+              <path d="M0 0 168.15 -69.65 A182 182 0 0 1 168.15 69.65 Z" fill="#9ab3be" fill-opacity=".36" stroke="#2a4855" stroke-opacity=".75" stroke-width="1.2"/>
+              <path d="M-5-7 11 0 -5 7Z" fill="#57293d"/>
+            </g>
+          </g>
+          <!-- Positions use the public sample scene, projected at 62 units per meter. -->
+          <g class="item" data-xy="2,2.5" transform="translate(145.6 163.6)"><rect x="-37" y="-17" width="74" height="34" rx="7"/><text y="5">Chair</text></g>
+          <g class="item front" data-xy="4.5,1.8" transform="translate(300.6 207)"><rect x="-39" y="-17" width="78" height="34" rx="7"/><text y="5">Table</text></g>
+          <g class="item" data-xy="3.2,3.8" transform="translate(220 83)"><rect x="-36" y="-17" width="72" height="34" rx="7"/><text y="5">Lamp</text></g>
+          <g class="item" data-xy="1.5,1" transform="translate(114.6 256.6)"><rect x="-36" y="-17" width="72" height="34" rx="7"/><text y="5">Sofa</text></g>
+          <g class="item" data-xy="3.5,4.5" transform="translate(238.6 39.6)"><rect x="-52" y="-17" width="104" height="34" rx="7"/><text y="5">Bookshelf</text></g>
+          <text class="observer-label" x="220" y="232">You</text>
+        </svg>
+        <div class="controls" hidden id="angleControls"><label for="angle">Heading</label><input id="angle" type="range" min="0" max="360" step="5" value="0"><output for="angle" id="degrees">0°</output></div>
+        <div class="answer" aria-live="polite" id="answer">In front of you — table</div>
+        <figcaption>Turn from 0° to 90° to see the forward sector change. This illustration uses a ±22.5° sector and the object centers from our <a href="https://github.com/cksrblee/SituGraph/blob/main/tests/fixtures/sample_scene.json">test scene</a>. The browser calculates the labels geometrically.</figcaption>
+      </figure>
+
+      <h2>Three-stage pipeline</h2>
+      <p>SituGraph keeps the Vicuna-7B (v1.5) backbone fixed across runs and changes how 3D scene structure is exposed to it.</p>
+
+      <figure class="diagram glass">
+        <svg viewBox="0 0 680 356" role="img" aria-label="SituGraph three-stage pipeline: 3D Scene and Agent Pose enter Stage 1 ESGC to form an Egocentric Scene Graph, then Stage 2 ESGV produces verbalized context T using V1 to V4 (with V3 best). In Stage 3 CAI, the text branch joins the frozen PointNet++ 3D branch (augment mode Ai) or replaces the image pathway (replace mode Ri) inside Vicuna-7B v1.5 with a LoRA adapter to generate the answer.">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M1 1.5 8.5 5 1 8.5Z" fill="#2A4855"/>
+            </marker>
+          </defs>
+          <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" text-anchor="middle">
+            <!-- Stage 1 & 2 (left/center) -->
+            <rect x="26" y="20" width="184" height="50" rx="10" fill="#FFFFFF" fill-opacity=".92" stroke="#2A4855" stroke-width="1.3"/>
+            <text x="118" y="41" font-size="13" font-weight="600" fill="#060A0E">3D Scene + Agent Pose</text>
+            <text x="118" y="57" font-size="11.2" fill="#3D574C">S, (p, θ)</text>
+
+            <rect x="26" y="96" width="184" height="54" rx="10" fill="#152C25"/>
+            <text x="118" y="117" font-size="12.8" font-weight="600" fill="#F4F8F2">Stage 1 · ESGC</text>
+            <text x="118" y="133" font-size="10.8" fill="#DFEBDC">Egocentric Scene Graph</text>
+            <text x="118" y="145" font-size="10.2" fill="#9AB3BE">G = (V, E)</text>
+
+            <rect x="26" y="176" width="184" height="56" rx="10" fill="#57293D"/>
+            <text x="118" y="198" font-size="12.8" font-weight="600" fill="#F4F8F2">Stage 2 · ESGV</text>
+            <text x="118" y="214" font-size="10.8" fill="#DFEBDC">4 Verbalization Templates</text>
+            <text x="118" y="226" font-size="10.2" fill="#DFEBDC">V1 · V2 · V3 (best) · V4</text>
+
+            <rect x="26" y="258" width="184" height="44" rx="10" fill="#DFEBDC" stroke="#152C25" stroke-width="1.2"/>
+            <text x="118" y="276" font-size="12.2" font-weight="600" fill="#152C25">Text Branch</text>
+            <text x="118" y="291" font-size="10.8" fill="#3D574C">verbalized context T</text>
+
+            <!-- Dashed stage wrapper for ESGC/ESGV -->
+            <rect x="16" y="84" width="204" height="158" rx="14" fill="none" stroke="#152C25" stroke-opacity=".45" stroke-dasharray="5 4" stroke-width="1.2"/>
+            <text x="118" y="324" font-size="10.8" font-weight="500" fill="#57293D">Training-free graph &amp; verbalization</text>
+
+            <!-- Stage 3: CAI (right) -->
+            <rect x="252" y="20" width="290" height="282" rx="14" fill="#FFFFFF" fill-opacity=".46" stroke="#577367" stroke-opacity=".45" stroke-width="1.2"/>
+            <text x="397" y="42" font-size="12" font-weight="600" fill="#152C25">Stage 3 · Context-Augmented Inference (CAI)</text>
+
+            <rect x="278" y="58" width="238" height="48" rx="9" fill="#9AB3BE" fill-opacity=".34" stroke="#2A4855" stroke-width="1.2"/>
+            <text x="397" y="79" font-size="12.4" font-weight="600" fill="#060A0E">Frozen 3D Branch</text>
+            <text x="397" y="94" font-size="10.8" fill="#2A4855">PointNet++ visual features</text>
+
+            <rect x="278" y="120" width="238" height="44" rx="9" fill="#DFEBDC" fill-opacity=".8" stroke="#152C25" stroke-width="1.2"/>
+            <text x="397" y="139" font-size="12.2" font-weight="600" fill="#152C25">Prompt + Question</text>
+            <text x="397" y="154" font-size="10.6" fill="#3D574C">USER: {esgv_context} · {question}</text>
+
+            <circle cx="397" cy="190" r="10" fill="#FFFFFF" stroke="#2A4855" stroke-width="1.2"/>
+            <text x="397" y="194" font-size="14" font-weight="600" fill="#2A4855">+</text>
+
+            <rect x="278" y="218" width="238" height="62" rx="10" fill="#FFFFFF" fill-opacity=".95" stroke="#152C25" stroke-width="1.4"/>
+            <text x="397" y="241" font-size="13.5" font-weight="600" fill="#060A0E">Vicuna-7B (v1.5)</text>
+            <rect x="334" y="250" width="126" height="21" rx="5" fill="#DFEBDC" stroke="#577367" stroke-width=".9"/>
+            <text x="397" y="264" font-size="10.5" font-weight="600" fill="#152C25">LoRA (r=16, α=32)</text>
+
+            <!-- Mode pills -->
+            <rect x="278" y="314" width="114" height="24" rx="6" fill="#9AB3BE" fill-opacity=".35" stroke="#2A4855" stroke-width=".9"/>
+            <text x="335" y="330" font-size="10.8" font-weight="600" fill="#060A0E">Aᵢ : augment</text>
+
+            <rect x="402" y="314" width="114" height="24" rx="6" fill="#57293D" fill-opacity=".14" stroke="#57293D" stroke-opacity=".45" stroke-width=".9"/>
+            <text x="459" y="330" font-size="10.8" font-weight="600" fill="#231119">Rᵢ : replace</text>
+
+            <!-- Answer -->
+            <rect x="572" y="224" width="88" height="50" rx="10" fill="#152C25"/>
+            <text x="616" y="246" font-size="12.5" font-weight="600" fill="#F4F8F2">Answer</text>
+            <text x="616" y="261" font-size="10.5" fill="#DFEBDC">&amp; prediction</text>
+          </g>
+
+          <g fill="none" stroke="#2A4855" stroke-width="1.35" marker-end="url(#arrow)">
+            <path d="M118 70 V94"/>
+            <path d="M118 150 V174"/>
+            <path d="M118 232 V256"/>
+            <path d="M210 280 H234 V142 H276"/>
+            <path d="M516 82 H529 V190 H409" stroke-dasharray="3 2.5"/>
+            <path d="M397 164 V178"/>
+            <path d="M397 200 V216"/>
+            <path d="M516 249 H570"/>
+          </g>
+        </svg>
+        <figcaption>SituGraph pipeline overview (adapted from the CSCI 544 final report). ESGC and ESGV turn the 3D scene and agent pose into structured context <em>T</em>; CAI feeds it into Vicuna-7B (v1.5) with LoRA either by augmenting the frozen PointNet++ branch (A<sub>i</sub>) or by replacing the image pathway (R<sub>i</sub>).</figcaption>
+      </figure>
+
+      <h3>Stage 1 · ESGC — Egocentric scene graph construction</h3>
+      <p>Converts a scene <span class="formula">S</span> into a graph <span class="formula">G = (V, E)</span> anchored to the agent pose (<span class="formula"><span class="rm"><b>p</b></span>, θ</span>). Nodes represent detected objects with pose-relative positions <span class="formula">p̃<sub>i</sub> = R(θ)(p<sub>i</sub> − p)</span>, egocentric direction, distance <span class="formula">r<sub>i</sub> = ‖p̃<sub>i</sub>‖<sub>2</sub></span>, and attributes; edges encode pairwise spatial relations such as <span class="rel-code">LEFT-OF</span>, <span class="rel-code">RIGHT-OF</span>, <span class="rel-code">NEAR</span>, <span class="rel-code">ABOVE</span>, <span class="rel-code">BELOW</span>, <span class="rel-code">IN-FRONT-OF</span>, and <span class="rel-code">BEHIND</span>.</p>
+
+      <h3>Stage 2 · ESGV — Four verbalization strategies</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-tags"><span class="card-label">V1</span></div>
+          <h4>Flat object list</h4>
+          <p>Objects ordered with egocentric offsets under <span class="rel-code">[SCENE CONTEXT]</span>.</p>
+          <pre class="snippet">chair: front-left (1.2m)
+table: front (1.3m)
+lamp: front-right (1.8m)
+sofa: left (2.1m)</pre>
+        </div>
+        <div class="card">
+          <div class="card-tags"><span class="card-label alt">V2</span></div>
+          <h4>Relational triplets</h4>
+          <p>Explicit object–object spatial relations in the egocentric frame.</p>
+          <pre class="snippet">agent faces north-east
+chair LEFT-OF table
+table NEAR lamp
+chair at front-left (1.2m)</pre>
+        </div>
+        <div class="card is-best">
+          <div class="card-tags"><span class="card-label">V3</span><span class="card-label wine">Best overall</span></div>
+          <h4>Zone clustering</h4>
+          <p>Groups objects into coarse egocentric zones under <span class="rel-code">[SCENE CONTEXT] Agent at ...</span>.</p>
+          <pre class="snippet">FRONT: chair (1.2m), table (1.3m)
+LEFT: sofa (2.1m)
+RIGHT: lamp (1.8m)</pre>
+        </div>
+        <div class="card">
+          <div class="card-tags"><span class="card-label wine-tint">V4</span></div>
+          <h4>Question-adaptive</h4>
+          <p>Adapts the template to the predicted question type under <span class="rel-code">[SCENE CONTEXT -- {focus}]</span> (e.g., per-zone counts, blocked/clear cues).</p>
+          <pre class="snippet">FRONT count: 2 (chair, table)
+LEFT count: 1 (sofa)
+RIGHT count: 1 (lamp)</pre>
+        </div>
+      </div>
+
+      <h3>Stage 3 · CAI — Two integration modes</h3>
+      <p>The verbalized context is placed inside the user turn of the Vicuna chat template before the question. Each strategy (V1–V4) is trained in two modes—eight runs in total—to isolate whether text works better as a supplement or a substitute:</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-tags"><span class="card-label alt">A1–A4 · augment_vi</span></div>
+          <h4>Augment</h4>
+          <p>Preserves the original PointNet++ visual features (frozen 3D branch) and prepends the ESGV text to the language input.</p>
+        </div>
+        <div class="card">
+          <div class="card-tags"><span class="card-label wine-tint">R1–R4 · replace_image_vi</span></div>
+          <h4>Replace</h4>
+          <p>Removes the image pathway so that the verbalized ESGV context becomes the dominant structured scene input.</p>
+        </div>
+      </div>
+
+      <h2>Results on MSQA</h2>
+      <div class="stats" aria-label="Headline experimental results on 827 MSQA test samples">
+        <div class="stat">
+          <div class="stat-num accent">53.33%</div>
+          <div class="stat-title">Best GPT score (A<sub>3</sub>)</div>
+          <div class="stat-sub">31.80% EM · rank 1 of 8 runs (−3.15 vs. 56.48% ref.)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num accent">+14.04 pts</div>
+          <div class="stat-title">Counting gain (A<sub>3</sub>)</div>
+          <div class="stat-sub">47.50% vs. 33.46% MSR3D README reference</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">85.60%</div>
+          <div class="stat-title">Existence score (A<sub>3</sub>)</div>
+          <div class="stat-sub">Strongest category behavior alongside counting</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">+5.20 pts</div>
+          <div class="stat-title">Augment vs. Replace mean</div>
+          <div class="stat-sub">52.03% vs. 46.83% GPT · augment wins 8 / 9 categories</div>
+        </div>
+      </div>
+
+      <p>Across all eight runs on the fixed <strong>827-example MSQA test split</strong>, every augment variant outperforms every replace variant, with a <strong>+5.20-point</strong> average GPT-score gap. Zone-clustered augmentation (<strong>A<sub>3</sub></strong>) achieves the highest GPT score (<strong>53.33%</strong>) and exact match (<strong>31.80%</strong>), while question-adaptive augmentation (<strong>A<sub>4</sub></strong>) attains the highest navigation accuracy (<strong>18.03%</strong>). At the category level, augment models win 8 of the 9 question categories; the lone exception is <em>room type</em>, where R<sub>3</sub> edges ahead on a 23-example subset.</p>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Model</th>
+              <th scope="col">Mode / Strategy</th>
+              <th scope="col">GPT (%)</th>
+              <th scope="col">EM (%)</th>
+              <th scope="col">Nav. (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="top-row">
+              <td>1</td>
+              <td class="model-id">A<sub>3</sub></td>
+              <td>Augment · V3 Zone clustering</td>
+              <td class="best-val"><span class="gpt-cell"><span>53.33</span><span class="bar-track" aria-hidden="true"><span class="bar-fill top" style="width:94%"></span></span></span></td>
+              <td class="best-val">31.80</td>
+              <td>15.57</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td class="model-id">A<sub>4</sub></td>
+              <td>Augment · V4 Question-adaptive</td>
+              <td><span class="gpt-cell"><span>52.27</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:93%"></span></span></span></td>
+              <td>30.47</td>
+              <td class="best-val">18.03</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td class="model-id">A<sub>1</sub></td>
+              <td>Augment · V1 Flat object list</td>
+              <td><span class="gpt-cell"><span>51.57</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:91%"></span></span></span></td>
+              <td>30.11</td>
+              <td>16.39</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td class="model-id">A<sub>2</sub></td>
+              <td>Augment · V2 Relational triplets</td>
+              <td><span class="gpt-cell"><span>50.94</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:90%"></span></span></span></td>
+              <td>29.63</td>
+              <td>13.93</td>
+            </tr>
+            <tr class="group-split">
+              <td>5</td>
+              <td class="model-id">R<sub>3</sub></td>
+              <td>Replace · V3 Zone clustering</td>
+              <td><span class="gpt-cell"><span>47.19</span><span class="bar-track" aria-hidden="true"><span class="bar-fill rep" style="width:84%"></span></span></span></td>
+              <td>28.90</td>
+              <td>10.66</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td class="model-id">R<sub>1</sub></td>
+              <td>Replace · V1 Flat object list</td>
+              <td><span class="gpt-cell"><span>46.95</span><span class="bar-track" aria-hidden="true"><span class="bar-fill rep" style="width:83%"></span></span></span></td>
+              <td>28.54</td>
+              <td>9.84</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td class="model-id">R<sub>2</sub></td>
+              <td>Replace · V2 Relational triplets</td>
+              <td><span class="gpt-cell"><span>46.92</span><span class="bar-track" aria-hidden="true"><span class="bar-fill rep" style="width:83%"></span></span></span></td>
+              <td>27.57</td>
+              <td>13.93</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td class="model-id">R<sub>4</sub></td>
+              <td>Replace · V4 Question-adaptive</td>
+              <td><span class="gpt-cell"><span>46.26</span><span class="bar-track" aria-hidden="true"><span class="bar-fill rep" style="width:82%"></span></span></span></td>
+              <td>28.66</td>
+              <td>17.21</td>
+            </tr>
+            <tr class="ref-row">
+              <td>—</td>
+              <td>MSR3D*</td>
+              <td>README baseline reference</td>
+              <td><span class="gpt-cell"><span>56.48</span><span class="bar-track" aria-hidden="true"><span class="bar-fill ref" style="width:100%"></span></span></span></td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">Overall test-set performance on 827 MSQA samples (bars scaled to the 56.48% reference). *The README-reported MSR3D score (56.48% overall, 33.46% counting, 48.91% spatial; Linghu et al., 2024) is included as a reference point rather than a fully controlled matched rerun under the same judge pipeline.</p>
+
+      <h3>Training configuration</h3>
+      <dl class="config-grid">
+        <div><dt>Dataset</dt><dd>MSQA mixed subset (ScanNet, 3RScan, ARKitScenes)</dd></div>
+        <div><dt>Splits</dt><dd>Train 72,800 · Val 445 · Test 827 (8 runs)</dd></div>
+        <div><dt>Backbone</dt><dd>Vicuna-7B v1.5 (<span class="rel-code">lmsys/vicuna-7b-v1.5</span>)</dd></div>
+        <div><dt>LoRA</dt><dd><em>r</em> = 16, <em>α</em> = 32, dropout = 0.05 (<span class="rel-code">q/k/v/o_proj</span>)</dd></div>
+        <div><dt>Optimization</dt><dd>LR <span class="formula"><span class="rm">2 × 10</span><sup>−6</sup></span> · 2 epochs · batch 8 × 4 accum. (eff. 32)</dd></div>
+        <div><dt>Hardware</dt><dd>4 × RTX 3090 (24 GB), ~80 GB used</dd></div>
+      </dl>
+
+      <h2>Where it helps — and where it fails</h2>
+      <p>Formatting the scene as <em>agent location + heading + zone-wise object lists</em> (V3) directly matches questions answered from object mentions, coarse egocentric grouping, and distance cues—explaining the strong counting and existence numbers. However, qualitative inspection reveals two persistent failure modes where multi-step or precise directional reasoning is required:</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-tags"><span class="card-label alt">Navigation</span></div>
+          <h4>Clock-direction confusion</h4>
+          <p class="case-q">“Can you guide me to the object used for cooling? Please provide a clock-wise direction (1–12 o’clock).”</p>
+          <div class="case-pair">
+            <span class="case-gold"><strong>Gold:</strong> “it’s at your 6 o’clock direction”</span>
+            <span class="case-pred"><strong>Prediction:</strong> “the fan is at your 11 o’clock direction”</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-tags"><span class="card-label wine-tint">Spatial relations</span></div>
+          <h4>Object–object relation inversion</h4>
+          <p class="case-q">“Where is the bookshelf located in relation to the cabinet?”</p>
+          <div class="case-pair">
+            <span class="case-gold"><strong>Gold:</strong> “the cabinet is to the left of the bookshelf”</span>
+            <span class="case-pred"><strong>Prediction:</strong> “the bookshelf is behind the cabinet”</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>Takeaway &amp; next steps</h3>
+      <p>In short, SituGraph improves <em>access</em> to scene evidence, not yet the deeper geometric reasoning needed for fine-grained navigation or target-centric relations. The main follow-up directions from the report are:</p>
+      <ul class="next-list">
+        <li>Completing a fully matched MSR3D rerun scored with the exact same evaluation pipeline.</li>
+        <li>Replacing global triplet dumps with <strong>target-centric relation retrieval</strong> for spatial questions.</li>
+        <li>Reformulating navigation with more structured direction supervision and scoring.</li>
+      </ul>
+
+      <details class="fold">
+        <summary>Sample cached V3 prompt</summary>
+        <pre>[SCENE CONTEXT] Agent at (0.7, -2.1) facing 74°.
+&gt;&gt;&gt; FRONT       ZONE : floor(1.2m), toilet paper(2.1m), object(3.0m)
+&gt;&gt;&gt; FRONT-RIGHT ZONE : trash can(1.2m), object(2.6m), object(2.7m),
+&gt;&gt;&gt;                    object(2.7m), object(2.8m), shower walls(3.0m),
+&gt;&gt;&gt;                    object(3.2m), object(3.3m), object(3.5m),
+&gt;&gt;&gt;                    shower curtain(3.6m)
+
+Question: How many toilet paper rolls are present in the middle distance in front of me?
+Answer: two</pre>
+      </details>
+
+      <details class="fold">
+        <summary>References</summary>
+        <ol>
+          <li>Chen et al. (2024). LL3DA: Visual interactive instruction tuning for omni-3D understanding, reasoning, and planning. <em>CVPR</em>.</li>
+          <li>Chiang et al. (2023). Vicuna: An open-source chatbot impressing GPT-4 with 90% ChatGPT quality.</li>
+          <li>Hong et al. (2023). 3D-LLM: Injecting the 3D world into large language models. <em>NeurIPS</em>.</li>
+          <li>Huang et al. (2025). 3D-R1: Enhancing reasoning in 3D VLMs for unified scene understanding. <em>arXiv:2507.23478</em>.</li>
+          <li>Linghu et al. (2024). Multi-modal situated reasoning in 3D scenes. <em>NeurIPS</em> (Datasets and Benchmarks Track).</li>
+          <li>Linghu et al. (2026). SceneCOT: Eliciting grounded chain-of-thought reasoning in 3D scenes. <em>ICLR</em>.</li>
+          <li>Ma et al. (2023). SQA3D: Situated question answering in 3D scenes. <em>ICLR</em>.</li>
+          <li>Man, Gui, and Wang (2024). Situational awareness matters in 3D vision language reasoning. <em>CVPR</em>.</li>
+          <li>Qi et al. (2017). PointNet++: Deep hierarchical feature learning on point sets in a metric space. <em>arXiv:1706.02413</em>.</li>
+          <li>Qi et al. (2025). GPT4Scene: Understand 3D scenes from videos with vision-language models. <em>arXiv:2501.01428</em>.</li>
+          <li>Yuan et al. (2025). Empowering large language models with 3D situation awareness. <em>CVPR</em>.</li>
+          <li>Zemskova and Yudin (2025). 3DGraphLLM: Combining semantic graphs and large language models for 3D scene understanding. <em>ICCV</em>.</li>
+          <li>Zhao et al. (2026). CoV: Chain-of-view prompting for spatial reasoning. <em>arXiv:2601.05172</em>.</li>
+        </ol>
+      </details>
+    </article>
+    <footer>© Changyu Lee <a href="../../#projects">All projects ↑</a></footer>
+  </main>
+</body>
+</html>

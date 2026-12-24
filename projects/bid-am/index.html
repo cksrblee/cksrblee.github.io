@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BID:AM (Bid Art Metaverse) · Changyu Lee</title>
+  <meta name="description" content="Hybrid off-chain/on-chain mobile 3D NFT art auction and social gallery metaverse built with Unity, Photon PUN 2, Python/Flask, Node.js, IPFS, and Solidity on Ethereum Sepolia.">
+  <meta name="theme-color" content="#F4F8F2">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../assets/css/style.css?v=20261222c">
+  <style>
+    .lead {font-size: 18px; line-height: 1.48; color: var(--forest)}
+    .reading .byline {line-height: 1.65; margin-bottom: 10px}
+    .reading .byline strong {font-weight: 600; color: var(--night)}
+    .reading h3 {font-size: 16.2px; line-height: 1.35; color: var(--night); margin: 26px 0 8px}
+    .role-note {font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px}
+    .role-note strong {color: var(--forest); font-weight: 600}
+    .reading header .links {margin-top: 12px}
+    .hero-demo, .diagram {
+      margin: 22px 0 24px; padding: 14px; border-radius: 18px;
+      background: rgb(255 255 255 / 72%); border: 1px solid rgb(21 44 37 / 13%);
+      box-shadow: 0 8px 24px rgb(15 34 29 / 7%);
+    }
+    .hero-demo video {
+      display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+      border-radius: 11px; background: #0b1210;
+    }
+    .diagram svg {display: block; width: 100%; height: auto}
+    .hero-demo figcaption, .diagram figcaption {
+      font-size: 13.2px; line-height: 1.55; color: var(--muted); margin-top: 11px;
+    }
+    .callout {
+      margin: 22px 0; padding: 14px 18px; border-radius: 0 12px 12px 0;
+      border-left: 3px solid var(--wine-soft);
+      background: linear-gradient(120deg, rgb(223 235 220 / 62%), rgb(255 255 255 / 72%));
+      color: var(--forest); font-size: 14.8px; line-height: 1.62;
+    }
+    .callout strong {color: var(--wine)}
+    .card-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 8px}
+    .card-grid--three {grid-template-columns: repeat(3, minmax(0, 1fr))}
+    .card {
+      padding: 15px 16px; border-radius: 13px;
+      background: rgb(255 255 255 / 68%); border: 1px solid rgb(21 44 37 / 13%);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 85%);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .card-tags {display: flex; flex-wrap: wrap; align-items: center; gap: 6px}
+    .card-label {
+      display: inline-block; font-size: 11.2px; font-weight: 600; letter-spacing: .02em;
+      padding: 1px 7px; border-radius: 5px;
+      background: var(--cream); color: var(--forest); border: 1px solid rgb(21 44 37 / 14%);
+    }
+    .card-label.alt {background: rgb(154 179 190 / 34%); color: var(--night); border-color: rgb(42 72 85 / 20%)}
+    .card-label.wine-tint {background: rgb(87 41 61 / 12%); color: var(--wine); border-color: rgb(87 41 61 / 20%)}
+    .card h4 {margin: 0; font-size: 14.8px; font-weight: 600; color: var(--night)}
+    .card p {margin: 0; font-size: 13.4px; line-height: 1.54; color: var(--text)}
+    .stage-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 8px}
+    .stage-card {
+      margin: 0; padding: 10px; border-radius: 13px;
+      background: rgb(255 255 255 / 70%); border: 1px solid rgb(21 44 37 / 13%);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .stage-card a {display: block; overflow: hidden; border-radius: 8px; background: #0b1210}
+    .stage-card img {display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover}
+    .stage-card figcaption {font-size: 12.6px; line-height: 1.48; color: var(--muted)}
+    .stage-card figcaption strong {display: block; color: var(--night); font-size: 13px; margin-bottom: 2px}
+    .iface-wrap {
+      margin: 16px 0 10px; overflow-x: auto; border-radius: 13px;
+      background: rgb(255 255 255 / 68%); border: 1px solid rgb(21 44 37 / 13%);
+    }
+    .iface-table {width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.48}
+    .iface-table th {
+      text-align: left; font-size: 11.4px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
+      color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--rule);
+      background: rgb(223 235 220 / 38%);
+    }
+    .iface-table td {padding: 9px 14px; border-bottom: 1px solid rgb(21 44 37 / 8%); vertical-align: top; color: var(--text)}
+    .iface-table tr:last-child td {border-bottom: 0}
+    .iface-table td:first-child {white-space: nowrap; font-weight: 600; color: var(--forest)}
+    .state-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .state-step {
+      padding: 12px 13px; border-radius: 11px; min-width: 0;
+      background: rgb(255 255 255 / 66%); border: 1px solid rgb(21 44 37 / 13%);
+    }
+    .state-step .step-kicker {
+      display: block; font-size: 11px; font-weight: 600; letter-spacing: .02em;
+      color: var(--wine); margin-bottom: 3px;
+    }
+    .state-step strong {display: block; font-size: 13.2px; color: var(--night); margin-bottom: 4px}
+    .state-step p {margin: 0; font-size: 12.2px; line-height: 1.52; color: var(--muted)}
+    .config-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px;
+      margin: 14px 0; padding: 15px 18px; border-radius: 13px;
+      background: rgb(255 255 255 / 62%); border: 1px solid rgb(21 44 37 / 13%);
+    }
+    .config-grid dt {font-size: 11.8px; font-weight: 600; letter-spacing: .02em; color: var(--muted); text-transform: uppercase}
+    .config-grid dd {margin: 2px 0 0; font-size: 13.6px; color: var(--text); line-height: 1.48}
+    .rel-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .84em; padding: 1px 5px; border-radius: 4px;
+      background: rgb(21 44 37 / 7%); color: var(--forest);
+    }
+    .tradeoff-list {padding-left: 19px; margin: 10px 0 16px; font-size: 14.5px; line-height: 1.62; color: var(--text)}
+    .tradeoff-list li + li {margin-top: 7px}
+    .tradeoff-list strong {color: var(--night)}
+    @media (max-width: 760px) {
+      .card-grid--three {grid-template-columns: 1fr}
+      .state-strip {grid-template-columns: repeat(2, minmax(0, 1fr))}
+    }
+    @media (max-width: 640px) {
+      .card-grid, .stage-grid, .config-grid, .state-strip {grid-template-columns: 1fr}
+      .diagram {padding: 10px}
+      .iface-table thead {display: none}
+      .iface-table, .iface-table tbody, .iface-table tr, .iface-table td {display: block; width: 100%}
+      .iface-table tr {padding: 10px 12px; border-bottom: 1px solid rgb(21 44 37 / 10%)}
+      .iface-table tr:last-child {border-bottom: 0}
+      .iface-table td {padding: 3px 0; border-bottom: 0; white-space: normal}
+    }
+  </style>
+</head>
+<body id="top">
+  <main class="reading">
+    <nav class="subnav" aria-label="Home"><a href="../../#projects">← Projects</a><a href="../../">Changyu Lee</a></nav>
+    <article>
+      <header>
+        <h1>BID:AM (Bid Art Metaverse)</h1>
+        <p class="lead">A Hybrid Off-Chain &amp; On-Chain Mobile 3D Metaverse for Real-Time NFT Art Auctions and Peer-to-Peer Spatial Exhibition</p>
+        <p class="byline"><strong>Changyu Lee</strong> · Team 4K · 2023 Metaverse Developer Competition (MSIT / RAPA)<br><strong>Excellence Award</strong> (Korea Metaverse Industry Association President’s Award) · Exhibited at COEX</p>
+        <p class="role-note"><strong>Role (Technical Director &amp; Lead Unity / Backend Developer):</strong> Designed and built the <span class="rel-code">Fourk.Bidam</span> Unity Android client, Photon PUN 2 multiplayer rooms and buffered RPC NFT exhibition, authoritative server-clock auction state machine, Python/Flask real-time bidding &amp; DM server, and the Unity–MetaMask identity bridge; integrated with teammates’ React/Ethers.js Web3 DApp, Solidity Sepolia smart contracts, and Node.js/Express relay.</p>
+        <div class="project-stack" aria-label="Tech stack">
+          <span>Unity (URP)</span><span>C#</span><span>Photon PUN 2</span><span>Flask</span><span>SQLAlchemy</span><span>Node.js</span><span>Solidity (Sepolia)</span><span>IPFS</span>
+        </div>
+        <div class="links">
+          <a href="https://youtu.be/fEXNxyNv41E?si=olHofOv2OkFoVxgX">Full Demo Video</a>
+          <a href="https://github.com/Rommmmma/Rommmmma.github.io">Web3 DApp Repo</a>
+          <a href="../../post.html?slug=2026-11-12-embodied-ai-extended-reality-sop">Retrospective Essay</a>
+        </div>
+      </header>
+
+      <figure class="hero-demo">
+        <video controls autoplay loop muted playsinline preload="metadata" poster="assets/01-auction-live.jpg" aria-label="Preview clip of BID:AM showing the 3D multiplayer auction hall countdown and open-world community">
+          <source src="media/cover.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Runtime Preview (Android Build):</strong> Real-time 3D auction hall with live top-3 ranking, dynamic bid increments, closing countdown, and multi-user open-world gallery exploration. Watch the full narrated walkthrough on <a href="https://youtu.be/fEXNxyNv41E?si=olHofOv2OkFoVxgX">YouTube</a>.</figcaption>
+      </figure>
+
+      <h2>Problem &amp; Architectural Premise</h2>
+      <p>Building a live 3D NFT art auction on mobile devices runs straight into a <strong>latency-versus-finality trade-off</strong>. Executing every bid directly as an Ethereum transaction introduces multi-second block confirmation delays, gas overhead, and disruptive wallet signing prompts that break the pacing of a real-time multiplayer room. Conversely, keeping ownership entirely inside a centralized database forfeits verifiable provenance and trustless settlement.</p>
+      <p><strong>BID:AM</strong> resolves this tension by splitting the lifecycle across an off-chain real-time execution plane and an on-chain custody and settlement plane—allowing creators to generate or upload artwork, mint it as an ERC-721 NFT, host a timed 10-minute 3D auction, and exhibit acquired pieces inside personal galleries or a shared open world.</p>
+
+      <blockquote class="callout">
+        <strong>Core architecture decision:</strong> Run high-frequency spatial presence (Photon PUN 2) and sub-second competitive bidding (Python/Flask + SQLite) <em>off-chain</em>—enforcing solvency against live on-chain ETH balances—and trigger Ethereum Sepolia smart-contract settlement via MetaMask only at minting, auction scheduling, and final hammer settlement.
+      </blockquote>
+
+      <h2>Four-Tier System Architecture</h2>
+      <p>The production prototype connects four runtime tiers: a custom <span class="rel-code">Fourk.Bidam</span> Unity Android client (68 C# classes &amp; coroutine state machines across 4 scenes), Photon Cloud multiplayer rooms, a Flask real-time auction/messaging service on AWS EC2, and a Node.js/Express + React/Ethers.js Web3 settlement layer backed by Solidity contracts on Ethereum Sepolia and Pinata IPFS.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 720 404" role="img" aria-label="BID:AM four-tier architecture diagram connecting the Unity Android client (Fourk.Bidam), Photon Cloud PUN 2 multiplayer rooms, Flask and SQLAlchemy auction and DM server, and the Node.js Express plus MetaMask React DApp and Solidity Sepolia settlement layer.">
+          <defs>
+            <marker id="bidam-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+              <path d="M1 1.5 8.5 5 1 8.5Z" fill="#2A4855"/>
+            </marker>
+            <marker id="bidam-arrow-wine" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+              <path d="M1 1.5 8.5 5 1 8.5Z" fill="#57293D"/>
+            </marker>
+          </defs>
+          <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" text-anchor="middle">
+            <!-- Tier 1: Unity Mobile Client -->
+            <rect x="16" y="18" width="248" height="272" rx="14" fill="#FFFFFF" fill-opacity=".86" stroke="#152C25" stroke-width="1.35"/>
+            <rect x="16" y="18" width="248" height="34" rx="14" fill="#152C25"/>
+            <rect x="16" y="38" width="248" height="14" fill="#152C25"/>
+            <text x="140" y="39" font-size="12" font-weight="600" fill="#F4F8F2">Unity Android Client · Fourk.Bidam</text>
+
+            <rect x="30" y="64" width="220" height="58" rx="9" fill="#DFEBDC" stroke="#577367" stroke-width="1"/>
+            <text x="140" y="83" font-size="11.4" font-weight="600" fill="#152C25">Portrait Shell (Scenes 0–1)</text>
+            <text x="140" y="99" font-size="9.6" fill="#3D574C">SigninManager · MainScene · CustomizeMain</text>
+            <text x="140" y="113" font-size="9.6" fill="#3D574C">NFTAuctionCard · HighBidder · DM Inbox</text>
+
+            <rect x="30" y="132" width="220" height="62" rx="9" fill="#9AB3BE" fill-opacity=".30" stroke="#2A4855" stroke-width="1"/>
+            <text x="140" y="151" font-size="11.4" font-weight="600" fill="#060A0E">Landscape 3D Worlds (Scenes 2–3)</text>
+            <text x="140" y="167" font-size="9.6" fill="#2A4855">AuctionSceneManager · AuctionGaming</text>
+            <text x="140" y="181" font-size="9.4" fill="#2A4855">CommunityScene · CommunityPicture · Player</text>
+
+            <rect x="30" y="204" width="220" height="44" rx="9" fill="#FFFFFF" stroke="#57293D" stroke-opacity=".5" stroke-width="1"/>
+            <text x="140" y="222" font-size="11.1" font-weight="600" fill="#57293D">DontDestroyOnLoad State</text>
+            <text x="140" y="237" font-size="9.6" fill="#3D574C">UserInfo (unityID, wallet, ETH) · AuctionInfo</text>
+
+            <text x="140" y="274" font-size="10" fill="#3D574C">Unity 2021.3.10f1 · URP · Android APK</text>
+
+            <!-- Tier 2: Photon Cloud -->
+            <rect x="306" y="18" width="398" height="82" rx="13" fill="#9AB3BE" fill-opacity=".22" stroke="#2A4855" stroke-width="1.2"/>
+            <text x="505" y="39" font-size="12" font-weight="600" fill="#060A0E">Photon Cloud · PUN 2 Real-Time Spatial Layer</text>
+            <rect x="320" y="50" width="178" height="38" rx="8" fill="#FFFFFF" fill-opacity=".9" stroke="#2A4855" stroke-width=".9"/>
+            <text x="409" y="67" font-size="10.6" font-weight="600" fill="#060A0E">Rooms (MaxPlayers = 20)</text>
+            <text x="409" y="81" font-size="9.4" fill="#3D574C">"Auction" &amp; "Community" sync</text>
+            <rect x="512" y="50" width="178" height="38" rx="8" fill="#FFFFFF" fill-opacity=".9" stroke="#2A4855" stroke-width=".9"/>
+            <text x="601" y="67" font-size="10.6" font-weight="600" fill="#060A0E">Buffered RPC &amp; Streams</text>
+            <text x="601" y="81" font-size="9.2" fill="#3D574C">SetImageRPC · SerializeView</text>
+
+            <!-- Tier 3: Flask Real-Time Backend -->
+            <rect x="306" y="118" width="398" height="90" rx="13" fill="#DFEBDC" fill-opacity=".68" stroke="#152C25" stroke-width="1.2"/>
+            <text x="505" y="139" font-size="12" font-weight="600" fill="#152C25">Python / Flask + SQLAlchemy Server (AWS EC2)</text>
+            <rect x="320" y="150" width="178" height="46" rx="8" fill="#FFFFFF" fill-opacity=".92" stroke="#577367" stroke-width=".9"/>
+            <text x="409" y="167" font-size="10.6" font-weight="600" fill="#152C25">Auction Clock &amp; Ranking</text>
+            <text x="409" y="180" font-size="9.2" fill="#3D574C">/getServerTime · /ranking/bid</text>
+            <text x="409" y="191" font-size="9.1" fill="#3D574C">/getRanking · /getHighest</text>
+            <rect x="512" y="150" width="178" height="46" rx="8" fill="#FFFFFF" fill-opacity=".92" stroke="#577367" stroke-width=".9"/>
+            <text x="601" y="167" font-size="10.6" font-weight="600" fill="#152C25">SQLite + ThreadPool</text>
+            <text x="601" y="180" font-size="9.2" fill="#3D574C">Ranking (top-3) &amp; Chat models</text>
+            <text x="601" y="191" font-size="9.1" fill="#3D574C">POST / GET /chat (DM inbox)</text>
+
+            <!-- Tier 4: Web3 Relay + On-Chain -->
+            <rect x="306" y="226" width="398" height="160" rx="13" fill="#57293D" fill-opacity=".08" stroke="#57293D" stroke-opacity=".55" stroke-width="1.2"/>
+            <text x="505" y="247" font-size="12" font-weight="600" fill="#57293D">Web3 Relay, MetaMask DApp &amp; Ethereum Sepolia</text>
+
+            <rect x="320" y="258" width="178" height="54" rx="8" fill="#FFFFFF" fill-opacity=".95" stroke="#57293D" stroke-opacity=".4" stroke-width=".9"/>
+            <text x="409" y="275" font-size="10.6" font-weight="600" fill="#231119">Node.js / Express API</text>
+            <text x="409" y="289" font-size="9.1" fill="#3D574C">/loginID · /connectIDs · /balance</text>
+            <text x="409" y="302" font-size="9.1" fill="#3D574C">/nfts · /getBidInfo · /Result</text>
+
+            <rect x="512" y="258" width="178" height="54" rx="8" fill="#FFFFFF" fill-opacity=".95" stroke="#57293D" stroke-opacity=".4" stroke-width=".9"/>
+            <text x="601" y="275" font-size="10.6" font-weight="600" fill="#231119">React + Ethers.js DApp</text>
+            <text x="601" y="289" font-size="9.1" fill="#3D574C">MetaMask Deep Link (bidam://)</text>
+            <text x="601" y="302" font-size="9.1" fill="#3D574C">MintNFT · Schedule · Bidding</text>
+
+            <rect x="320" y="324" width="178" height="48" rx="8" fill="#152C25"/>
+            <text x="409" y="344" font-size="10.6" font-weight="600" fill="#F4F8F2">Pinata IPFS</text>
+            <text x="409" y="359" font-size="9.2" fill="#DFEBDC">Artwork &amp; tokenURI JSON</text>
+
+            <rect x="512" y="324" width="178" height="48" rx="8" fill="#57293D"/>
+            <text x="601" y="344" font-size="10.6" font-weight="600" fill="#F4F8F2">Solidity · Sepolia Testnet</text>
+            <text x="601" y="359" font-size="9.2" fill="#DFEBDC">mintNFT · start · bid · transfer</text>
+
+            <!-- Bottom-left AI Creation Portal box -->
+            <rect x="16" y="308" width="248" height="78" rx="13" fill="#FFFFFF" fill-opacity=".75" stroke="#577367" stroke-dasharray="4 3" stroke-width="1.15"/>
+            <text x="140" y="331" font-size="11.3" font-weight="600" fill="#152C25">Generative AI Art Portals</text>
+            <text x="140" y="349" font-size="9.8" fill="#3D574C">Text-to-Image · Sketch-to-Art · Text-to-3D</text>
+            <text x="140" y="366" font-size="9.3" fill="#577367">AuctionPanel &amp; DApp → IPFS Mint</text>
+          </g>
+
+          <!-- Arrows -->
+          <g fill="none" stroke="#2A4855" stroke-width="1.35" marker-end="url(#bidam-arrow)" marker-start="url(#bidam-arrow)">
+            <path d="M266 152 H286 V60 H304"/>
+            <path d="M266 166 H304"/>
+          </g>
+          <g fill="none" stroke="#57293D" stroke-width="1.35" marker-end="url(#bidam-arrow-wine)" marker-start="url(#bidam-arrow-wine)">
+            <path d="M266 226 H286 V285 H318"/>
+          </g>
+          <g fill="none" stroke="#57293D" stroke-width="1.2" marker-end="url(#bidam-arrow-wine)">
+            <path d="M498 285 H510"/>
+            <path d="M601 312 V322"/>
+            <path d="M558 312 L456 324" stroke-dasharray="3 2.5"/>
+          </g>
+          <g fill="none" stroke="#577367" stroke-width="1.15" stroke-dasharray="3.5 2.5" marker-end="url(#bidam-arrow)">
+            <path d="M266 347 H318"/>
+          </g>
+        </svg>
+        <figcaption><strong>End-to-end data flow:</strong> Spatial poses and live exhibition frames flow through Photon Cloud; timed bidding, clock sync, and DMs hit the Flask/SQLite API; identity binding, balance verification, IPFS minting, and ETH settlement pass through the Express relay and MetaMask DApp to Ethereum Sepolia.</figcaption>
+      </figure>
+
+      <h2>Core Engineering Deep-Dive</h2>
+
+      <h3>1. Authoritative Server-Clock Auction State Machine</h3>
+      <p>Mobile clients exhibit seconds-to-minutes of local clock drift and frequently suspend when users switch apps. Relying on <span class="rel-code">DateTime.Now</span> would let clients enter auctions early, desynchronize countdowns, or report conflicting winners. To keep every bidder aligned, both lobby cards (<span class="rel-code">NFTAuctionCard</span>) and the active hall (<span class="rel-code">AuctionGaming</span>) anchor their timers to Flask’s <span class="rel-code">GET /getServerTime</span> endpoint—polled every <span class="rel-code">0.4s</span> during active bidding, incremented smoothly via <span class="rel-code">Time.deltaTime</span> in the lobby, and immediately resynchronized on <span class="rel-code">OnApplicationPause(false)</span> when Android resumes.</p>
+
+      <div class="state-strip" aria-label="Auction state transitions">
+        <div class="state-step">
+          <span class="step-kicker">Phase 1 · Lobby Gate</span>
+          <strong>10-Min Live Window</strong>
+          <p><span class="rel-code">NFTAuctionCard</span> promotes active lots via <span class="rel-code">SetAsFirstSibling()</span> when <span class="rel-code">-10 ≤ Δmin ≤ 0</span> and requires a <span class="rel-code">0.25s</span> double-click to enter.</p>
+        </div>
+        <div class="state-step">
+          <span class="step-kicker">Phase 2 · Active Bidding</span>
+          <strong>Solvency-Checked Bids</strong>
+          <p>Each click checks <span class="rel-code">maxPrice + curPriceUnit ≤ budget</span>, rounds to 5 decimals, posts <span class="rel-code">/ranking/bid</span>, and clears idle flags.</p>
+        </div>
+        <div class="state-step">
+          <span class="step-kicker">Phase 3 · Idle Escalation</span>
+          <strong>20s Alert → 30s Countdown</strong>
+          <p>Tracks <span class="rel-code">curServerTime − lastestBidTime</span>: triggers 5s auctioneer prompt at <span class="rel-code">20–30s</span>, then 3-step closing countdown at <span class="rel-code">30–40s</span>.</p>
+        </div>
+        <div class="state-step">
+          <span class="step-kicker">Phase 4 · Hammer &amp; Settle</span>
+          <strong>Result &amp; MetaMask Handoff</strong>
+          <p>Posts final <span class="rel-code">RankingData</span> to <span class="rel-code">/api/Result</span> and routes rank #1 directly to MetaMask settlement (<span class="rel-code">contract.bid</span>).</p>
+        </div>
+      </div>
+
+      <p>Inside <span class="rel-code">AuctionGaming</span>, two decoupled coroutines keep the UI responsive without stalling Unity’s frame loop: <span class="rel-code">UpdateRanking</span> polls <span class="rel-code">GET /ranking/getRanking/&lt;token_id&gt;</span> every <span class="rel-code">0.7s</span> to populate the top-3 leaderboard (<span class="rel-code">first</span>/<span class="rel-code">second</span>/<span class="rel-code">third</span> bidder IDs, prices, and timestamps), while <span class="rel-code">UpdateMaxPriceFromServer</span> reconciles the active price floor every <span class="rel-code">0.8s</span>. A KST/UTC offset guard (<span class="rel-code">if (span &lt; -8h) span += 9h</span>) protects the idle detector against mixed timezone timestamps between the EC2 server and client parsers. Any incoming bid resets all phase flags (<span class="rel-code">ResetFlags()</span>) and cancels an active closing countdown (<span class="rel-code">StopBidCountdownUI()</span>).</p>
+
+      <h3>2. Multi-User Spatial Networking &amp; Buffered RPC Artwork Exhibition</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label">Photon PUN 2</span>
+            <span class="card-label alt">Dual Orientation</span>
+          </div>
+          <h4>Room Orchestration &amp; Smoothed Avatars</h4>
+          <p><span class="rel-code">AuctionSceneManager</span> and <span class="rel-code">CommunitySceneManager</span> connect to Photon Cloud and call <span class="rel-code">JoinOrCreateRoom</span> (<span class="rel-code">MaxPlayers = 20</span>), spawning each user’s selected avatar across 20 character presets. <span class="rel-code">SceneChanger</span> rotates Android from Portrait to Landscape while preloading target scenes asynchronously until <span class="rel-code">progress ≥ 0.8</span>. In the open world, <span class="rel-code">PlayerScript</span> applies <span class="rel-code">Vector3.Slerp</span>/<span class="rel-code">Quaternion.Slerp</span> (<span class="rel-code">0.2f</span>), mirrors 7 <span class="rel-code">Animator</span> parameters, and streams world transforms over <span class="rel-code">OnPhotonSerializeView</span>.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label wine-tint">Peer-to-Peer NFT</span>
+            <span class="card-label">OthersBuffered</span>
+          </div>
+          <h4>Live 3D Artwork Placement via SetImageRPC</h4>
+          <p>Tapping an owned NFT in <span class="rel-code">InventoryManager</span> executes scene-aware placement in <span class="rel-code">NFTNode.OnNodeClick</span>: inside the personal room (Scene 1), it mounts the texture onto one of 4 wall frames (<span class="rel-code">CustomizeMain</span>). Inside the shared Community world (Scene 3), it deduplicates any prior frame sharing that <span class="rel-code">tokenId</span> via <span class="rel-code">PhotonNetwork.Destroy</span>, spawns a networked easel <span class="rel-code">2 m</span> ahead of the avatar with randomized frame styling, encodes the <span class="rel-code">Texture2D</span> via <span class="rel-code">EncodeToPNG()</span>, and broadcasts it with <span class="rel-code">photonView.RPC("SetImageRPC", RpcTarget.OthersBuffered, ...)</span> so both active and late-joining players reconstruct the artwork with <span class="rel-code">ImageConversion.LoadImage</span>.</p>
+        </div>
+      </div>
+
+      <h3>3. Zero-Custody Unity ↔ MetaMask Identity &amp; Settlement Bridge</h3>
+      <p>Because a native Unity Android APK cannot access an injected <span class="rel-code">window.ethereum</span> provider—and embedding private keys inside a mobile client is unacceptable—BID:AM decouples game identity from wallet custody through an asynchronous handshake across <span class="rel-code">SigninManager</span>, <span class="rel-code">UserInfo</span>, the Express relay, and MetaMask’s mobile DApp browser:</p>
+
+      <div class="card-grid card-grid--three">
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label">Identity Binding</span>
+            <span class="card-label alt">Zero Custody</span>
+          </div>
+          <h4>1. Deep-Link Wallet Pairing</h4>
+          <p>On first launch, <span class="rel-code">SigninManager</span> persists a unique <span class="rel-code">unityID</span> in <span class="rel-code">PlayerPrefs</span> (paired with a <span class="rel-code">SHA256Hash</span> helper) and registers it via <span class="rel-code">POST /api/loginID</span>. <span class="rel-code">UserInfo</span> opens <span class="rel-code">metamask.app.link/dapp/...</span> and polls <span class="rel-code">GET /api/walletAddress/&lt;unityID&gt;</span> every <span class="rel-code">2s</span> until <span class="rel-code">Login.js</span> posts the signed-in MetaMask address to <span class="rel-code">/api/connectIDs</span> (with custom <span class="rel-code">bidam://</span> Android deep-link return).</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label">Solvency Guard</span>
+            <span class="card-label alt">8s Sync</span>
+          </div>
+          <h4>2. Live On-Chain Balance Sync</h4>
+          <p>Once linked, <span class="rel-code">UserInfo.UpdateUserMoney</span> polls <span class="rel-code">GET /api/balance/&lt;walletAddress&gt;</span> every <span class="rel-code">8s</span>, updating the client’s spendable ETH budget. <span class="rel-code">AuctionGaming.OnPlayerBid</span> checks this balance before dispatching any off-chain bid to Flask—preventing unfunded griefing bids without paying gas per click.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tags">
+            <span class="card-label wine-tint">Resilient Handoff</span>
+            <span class="card-label">Sepolia ETH</span>
+          </div>
+          <h4>3. Queue-Backed Winner Settlement</h4>
+          <p>Even if a winning bidder leaves the auction hall before the timer ends, <span class="rel-code">HighBidderManager</span> polls <span class="rel-code">api/getBidInfo</span> and <span class="rel-code">ranking/getHighest</span> every <span class="rel-code">7s</span>, cross-matching expired lots where <span class="rel-code">first == userId</span> into a 5-second toast queue. Tapping settlement opens <span class="rel-code">Bidding.js</span>, where <span class="rel-code">contract.bid({ value: ethers.parseEther(...) })</span> deposits ETH and transfers the ERC-721 token on-chain.</p>
+        </div>
+      </div>
+
+      <h3>4. Flask Real-Time Backend &amp; Web3 / IPFS Interface</h3>
+      <p>The Flask service (<span class="rel-code">api.py</span>) uses <span class="rel-code">Flask-SQLAlchemy</span> over SQLite alongside a <span class="rel-code">ThreadPoolExecutor</span> to serve two lightweight relational schemas: <span class="rel-code">Ranking</span> (storing <span class="rel-code">nft_token_id</span> and top-3 bidder IDs, prices, and timestamps) and <span class="rel-code">Chat</span> (composite primary key <span class="rel-code">(sender, recipient, timestamp)</span> backing Unity’s <span class="rel-code">DirectMessageManager</span> and <span class="rel-code">MessageNode</span> inbox). On the Web3 side, teammates’ React/Ethers.js DApp pins artwork files and JSON metadata to IPFS via Pinata (<span class="rel-code">pinFileToIPFS</span>, <span class="rel-code">pinJSONToIPFS</span>) before invoking the Sepolia smart contract.</p>
+
+      <div class="iface-wrap">
+        <table class="iface-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Interfaces / Methods</th>
+              <th>Responsibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Flask API (EC2)</td>
+              <td><span class="rel-code">GET /getServerTime</span> · <span class="rel-code">POST /ranking/create/&lt;id&gt;</span> · <span class="rel-code">POST /ranking/bid</span> · <span class="rel-code">GET /ranking/getRanking/&lt;id&gt;</span> · <span class="rel-code">GET /ranking/getHighest</span> · <span class="rel-code">GET/POST /chat</span></td>
+              <td>Authoritative auction clock, sub-second off-chain bid leaderboard, completed-lot winner feed, and direct messaging persistence.</td>
+            </tr>
+            <tr>
+              <td>Express Relay (CloudType)</td>
+              <td><span class="rel-code">POST /api/loginID</span> · <span class="rel-code">POST /api/connectIDs</span> · <span class="rel-code">GET /api/walletAddress/&lt;id&gt;</span> · <span class="rel-code">GET /api/balance/&lt;addr&gt;</span> · <span class="rel-code">GET /api/nfts/&lt;addr&gt;</span> · <span class="rel-code">GET/POST /api/getBidInfo</span> · <span class="rel-code">POST /api/Result</span></td>
+              <td>Unity-to-MetaMask identity mapping, Sepolia ETH balance and owned-NFT queries, auction schedule feed, and settlement result handoff.</td>
+            </tr>
+            <tr>
+              <td>Photon PUN 2</td>
+              <td><span class="rel-code">JoinOrCreateRoom("Auction" | "Community")</span> · <span class="rel-code">SetImageRPC</span> (<span class="rel-code">OthersBuffered</span>) · <span class="rel-code">OnPhotonSerializeView</span></td>
+              <td>20-player spatial rooms, interpolated avatar &amp; 7-parameter animator replication, and peer-to-peer 3D NFT frame broadcasting.</td>
+            </tr>
+            <tr>
+              <td>Sepolia Contract</td>
+              <td><span class="rel-code">mintNFT(tokenURI)</span> · <span class="rel-code">start(tokenId, startBid)</span> · <span class="rel-code">bid({ value })</span> · <span class="rel-code">transferNFT(...)</span> · <span class="rel-code">tokenURI(id)</span></td>
+              <td>Immutable ERC-721 minting with Pinata IPFS metadata, on-chain auction initialization, and trustless ETH deposit &amp; token transfer.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Runtime Walkthrough</h2>
+      <div class="stage-grid">
+        <figure class="stage-card">
+          <a href="assets/01-auction-live.jpg"><img loading="lazy" decoding="async" src="assets/01-auction-live.jpg" alt="Live 3D BID:AM auction hall showing 7:23 server timer, 0.019 ETH current bid, 0.001 increment unit, top-3 leaderboard, and Bid / Give Up controls"></a>
+          <figcaption><strong>Live 3D Auction Hall (<span class="rel-code">AuctionGaming</span>)</strong>Server-synced countdown (<span class="rel-code">7:23</span>), active floor (<span class="rel-code">0.019 ETH</span>, <span class="rel-code">+0.001</span> step), top-3 Flask leaderboard (<span class="rel-code">405654</span> vs. <span class="rel-code">Steven</span>), and multiplayer audience avatars.</figcaption>
+        </figure>
+        <figure class="stage-card">
+          <a href="assets/02-auction-alert.jpg"><img loading="lazy" decoding="async" src="assets/02-auction-alert.jpg" alt="3D auctioneer warning overlay triggered after 20 seconds without new bids, asking if any bidder wants to raise the offer"></a>
+          <figcaption><strong>Inactivity Closing Trigger (<span class="rel-code">BidAlertUI</span>)</strong>After <span class="rel-code">20–30s</span> with no new bid relative to <span class="rel-code">lastestBidTime</span>, the 3D auctioneer prompts bidders before entering the 3-step closing countdown.</figcaption>
+        </figure>
+        <figure class="stage-card">
+          <a href="assets/03-community-exhibition.jpg"><img loading="lazy" decoding="async" src="assets/03-community-exhibition.jpg" alt="Three networked avatars gathering around a floating 3D NFT artwork frame in the open-world Community forest"></a>
+          <figcaption><strong>Open-World NFT Exhibition (<span class="rel-code">CommunityPicture</span>)</strong>Three networked avatars viewing an owned NFT spawned live into the shared forest and synced to all peers via buffered <span class="rel-code">SetImageRPC</span>.</figcaption>
+        </figure>
+        <figure class="stage-card">
+          <a href="assets/04-room-and-settlement.jpg"><img loading="lazy" decoding="async" src="assets/04-room-and-settlement.jpg" alt="Isometric 3D personal gallery room alongside MetaMask mobile DApp minting screen and winning bidder settlement screen for 0.019 ETH"></a>
+          <figcaption><strong>Personal Gallery &amp; On-Chain Settlement</strong>Isometric personal room (<span class="rel-code">CustomizeMain</span> wall frames), MetaMask wallet login/minting DApp, and the winning bidder (<span class="rel-code">405654</span>) settling <span class="rel-code">0.019 ETH</span> on Sepolia.</figcaption>
+        </figure>
+      </div>
+
+      <h2>Implementation Summary</h2>
+      <dl class="config-grid">
+        <div>
+          <dt>Client Engine &amp; Target</dt>
+          <dd>Unity <span class="rel-code">2021.3.10f1</span> (URP, C#), Android APK (IL2CPP), Portrait shell ↔ Landscape 3D worlds</dd>
+        </div>
+        <div>
+          <dt>Spatial Multiplayer</dt>
+          <dd>Photon PUN 2 (<span class="rel-code">MaxPlayers = 20</span>), <span class="rel-code">PlayerScript</span> Slerp/Animator sync, <span class="rel-code">CommunityPicture.SetImageRPC</span></dd>
+        </div>
+        <div>
+          <dt>Off-Chain Backend</dt>
+          <dd>Python / Flask + <span class="rel-code">Flask-SQLAlchemy</span> (SQLite) + <span class="rel-code">ThreadPoolExecutor</span> on AWS EC2</dd>
+        </div>
+        <div>
+          <dt>Web3 &amp; Decentralized Storage</dt>
+          <dd>Node.js / Express (CloudType), React + Ethers.js DApp, Solidity on Ethereum Sepolia, Pinata IPFS</dd>
+        </div>
+        <div>
+          <dt>Core Unity Modules (<span class="rel-code">Fourk.Bidam</span>)</dt>
+          <dd><span class="rel-code">AuctionGaming</span>, <span class="rel-code">AuctionSceneManager</span>, <span class="rel-code">AuctionAPIClient</span>, <span class="rel-code">CommunityPicture</span>, <span class="rel-code">NFTNode</span>, <span class="rel-code">SigninManager</span>, <span class="rel-code">UserInfo</span>, <span class="rel-code">HighBidderManager</span>, <span class="rel-code">DirectMessageManager</span></dd>
+        </div>
+        <div>
+          <dt>Outcome &amp; Recognition</dt>
+          <dd>Excellence Award (Korea Metaverse Industry Association President’s Award), 2023 Metaverse Developer Competition (MSIT / RAPA)</dd>
+        </div>
+      </dl>
+
+      <h2>Engineering Retrospective &amp; Trade-Offs</h2>
+      <p>Shipping a four-tier mobile metaverse, backend, and blockchain stack inside a two-month competition sprint forced pragmatic trade-offs. Looking back at the codebase with production systems eyes, four concrete architectural bottlenecks stand out:</p>
+      <ul class="tradeoff-list">
+        <li><strong>Short-polling vs. push channels:</strong> Polling Flask every <span class="rel-code">0.4s</span>–<span class="rel-code">0.8s</span> for server time and leaderboard updates worked reliably under demo concurrency, but a production deployment would replace polling with WebSockets (or Server-Sent Events) plus a single initial NTP-style clock offset calibration.</li>
+        <li><strong>Raw PNG bytes over Photon RPC:</strong> Encoding textures via <span class="rel-code">EncodeToPNG()</span> inside <span class="rel-code">RpcTarget.OthersBuffered</span> guaranteed instant WYSIWYG syncing, yet scales poorly with high-resolution artwork or room churn; broadcasting only the IPFS CID/URL and letting peers fetch textures asynchronously via <span class="rel-code">UnityWebRequestTexture</span> would keep Photon room state tiny.</li>
+        <li><strong>Room sharding &amp; off-chain write serialization:</strong> Joining a shared <span class="rel-code">"Auction"</span> room name and writing to SQLite works for single-featured auctions, whereas concurrent user-hosted lots require room keys partitioned by <span class="rel-code">token_id</span> and an atomic Redis/PostgreSQL compare-and-swap bid guard to prevent simultaneous equal-price races.</li>
+        <li><strong>From mobile metaverse to embodied XR:</strong> Following the award and an early commercialization attempt, testing BID:AM with real users exposed a deeper product insight—a flat smartphone screen rarely justifies 3D spatial overhead on its own. That lesson directly motivated my subsequent shift toward standalone XR headsets, spatial perception, and embodied AI, documented in my <a href="../../post.html?slug=2026-11-12-embodied-ai-extended-reality-sop">statement of purpose essay</a>.</li>
+      </ul>
+
+      <footer><a href="../../#projects">← Back to Projects</a><a href="#top">Top ↑</a></footer>
+    </article>
+  </main>
+</body>
+</html>
